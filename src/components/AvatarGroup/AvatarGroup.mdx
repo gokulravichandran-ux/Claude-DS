@@ -1,0 +1,35 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './AvatarGroup.stories';
+
+<Meta of={Stories} />
+
+# Avatar Group
+
+A compact stack of avatars that shows who is involved, with a count for the rest.
+
+```tsx
+<AvatarGroup aria-label="Project members" max={4}>
+  {members.map((m) => (
+    <Avatar key={m.id} name={m.name} src={m.photo} />
+  ))}
+</AvatarGroup>
+```
+
+<Canvas of={Stories.WithCount} />
+<Controls of={Stories.WithCount} />
+
+## When to use
+
+Show members, participants or assignees. If people need to read every name, use a list.
+
+<Canvas of={Stories.Small} />
+<Canvas of={Stories.Large} />
+
+## Accessibility
+
+- `role="group"` with a required `aria-label`; the count is announced as "3 more".
+- Avatars overlap by 8px with a 2px ring in the page colour.
+
+## Tokens
+
+`default` `default-foreground` `background` (ring), `radius-full`.

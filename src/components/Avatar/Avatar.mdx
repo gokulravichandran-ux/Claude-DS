@@ -1,0 +1,38 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Avatar.stories';
+
+<Meta of={Stories} />
+
+# Avatar
+
+A person or team shown as a photo, or as initials when there is no photo.
+
+```tsx
+<Avatar name="Jane Cooper" src={user.photo} />
+```
+
+<Canvas of={Stories.Initials} />
+<Controls of={Stories.Initials} />
+
+## Photo and fallback
+
+If the image is missing or fails to load, the initials show instead (taken from `name` unless `initials` is set).
+
+<Canvas of={Stories.Image} />
+<Canvas of={Stories.BrokenImageFallsBack} />
+
+## Colours, variants and sizes
+
+`default` uses a neutral fill with coloured initials; `soft` tints the fill. Sizes: `sm` 32 · `md` 40 · `lg` 48.
+
+<Canvas of={Stories.Colors} />
+<Canvas of={Stories.Sizes} />
+
+## Accessibility
+
+- `name` is the accessible name (image `alt`, or `role="img"` label for initials).
+- Use one colour per person consistently; colour carries no meaning.
+
+## Tokens
+
+`default` `default-soft` and the `-soft` / `-soft-foreground` colour roles, `radius-full`, `text-xs` `text-sm` `text-base`.

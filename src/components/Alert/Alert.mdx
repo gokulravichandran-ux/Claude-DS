@@ -1,0 +1,41 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Alert.stories';
+
+<Meta of={Stories} />
+
+# Alert
+
+A message on the page about something people should know: information, success, a warning or an error.
+
+```tsx
+<Alert status="success" title="Payment received" description="We emailed you a receipt." />
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+| Use it to                                   | Use something else when                           |
+| ------------------------------------------- | ------------------------------------------------- |
+| Report the result of an action on this page | The message is brief and temporary: use **Toast** |
+| Warn about a problem before people continue | It is about one field: use the field error        |
+| Highlight important, lasting information    | People must decide now: use **Modal**             |
+
+## Statuses
+
+<Canvas of={Stories.Statuses} />
+<Canvas of={Stories.WithAction} />
+
+## Accessibility
+
+- `warning` and `danger` use `role="alert"` (announced immediately); others use `role="status"` (polite).
+- The icon is decorative; the title carries the meaning.
+
+## Content
+
+Title: what happened, in a few words. Description: what to do next.
+
+## Tokens
+
+`surface` `foreground` `muted` and the `-soft-foreground` colour roles, `radius-3xl` `shadow-surface` `text-sm`.

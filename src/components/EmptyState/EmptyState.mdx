@@ -1,0 +1,42 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './EmptyState.stories';
+
+<Meta of={Stories} />
+
+# Empty State
+
+Explains why an area has no content and what to do next, instead of leaving it blank.
+
+```tsx
+<EmptyState
+  title="No invoices yet"
+  description="Invoices you create will appear here."
+  action={
+    <Button size="sm" variant="tertiary">
+      Create invoice
+    </Button>
+  }
+/>
+```
+
+<Canvas of={Stories.Small} />
+<Controls of={Stories.Small} />
+
+## Sizes
+
+`sm` inside tables, lists and cards (tertiary action). `lg` for whole pages and panels (primary action).
+
+<Canvas of={Stories.Large} />
+<Canvas of={Stories.NoResults} />
+
+## Accessibility
+
+The title is a heading (`headingLevel`, default 3) so people can find it; announce "no results" after a search.
+
+## Content
+
+Title states the situation ("No invoices yet"); description explains what will appear; the action names the outcome.
+
+## Tokens
+
+`default` `muted` `foreground` `radius-full` `text-sm` `text-base`.
