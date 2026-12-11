@@ -28,9 +28,8 @@ jobs:
       # With pending changesets: opens a "Version packages" PR. When that PR is merged: publishes to GitHub Packages.
       - uses: changesets/action@v2
         with:
-          publish: npm run release
-          title: 'Release: version packages'
-          commit: 'chore: version packages'
+          publish-script: npm run release
+          pr-title: 'Release: version packages'
+          commit-message: 'chore: version packages'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
