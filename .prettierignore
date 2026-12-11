@@ -10,3 +10,5 @@ src/styles/tokens.css
 src/styles/theme.css
 figma/tokens.json
 figma/*.js
+src/icons/icons.generated.tsx
+figma/icons.json
