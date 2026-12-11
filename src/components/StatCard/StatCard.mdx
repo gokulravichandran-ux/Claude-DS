@@ -1,0 +1,40 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './StatCard.stories';
+
+<Meta of={Stories} />
+
+# Stat Card
+
+One headline metric with its change and a line of context. A Claude DS pattern on the Card shell.
+
+```tsx
+<StatCard
+  title="Followers"
+  value="43,520"
+  delta="+4.1%"
+  trend="up"
+  caption="+1,712 in 30 days"
+  icon={<PersonsIcon />}
+/>
+```
+
+<Canvas of={Stories.Up} />
+<Controls of={Stories.Up} />
+
+## Trend
+
+`up` = success Chip, `down` = danger Chip, `neutral` = default. Choose by meaning: for "response time", lower is
+better, so a drop is `up`.
+
+<Canvas of={Stories.Down} />
+<Canvas of={Stories.Neutral} />
+<Canvas of={Stories.Row} />
+
+## Accessibility
+
+The title is a heading; the delta text carries + or −, so colour is never the only signal.
+
+## Tokens
+
+`surface` `default` `muted` `success-soft` `danger-soft` `radius-3xl` `radius-xl` `shadow-surface` `text-base`
+`text-3xl` `text-sm`.

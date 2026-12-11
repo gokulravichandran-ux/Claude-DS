@@ -61,3 +61,23 @@
 .cds-button-group[data-orientation='vertical'] > [data-variant='outline']:not(:last-child) {
   border-bottom-width: 0;
 }
+
+/* Skeleton shimmer: a light band sweeping across, in the surface-tertiary token. */
+.cds-skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  translate: -100% 0;
+  background-image: linear-gradient(90deg, transparent, var(--surface-tertiary), transparent);
+  animation: cds-skeleton 2s ease-in-out infinite;
+}
+@keyframes cds-skeleton {
+  to {
+    translate: 100% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cds-skeleton-shimmer::after {
+    animation: none;
+  }
+}

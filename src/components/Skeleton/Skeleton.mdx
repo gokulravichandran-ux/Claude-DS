@@ -1,0 +1,39 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Skeleton.stories';
+
+<Meta of={Stories} />
+
+# Skeleton
+
+A placeholder that mirrors the shape of content while it loads, so the layout does not jump.
+
+```tsx
+<Skeleton shape="circle" />
+<Skeleton shape="text" className="w-48" />
+<SkeletonCard />
+```
+
+<Canvas of={Stories.Shapes} />
+<Controls of={Stories.Shapes} />
+
+## When to use
+
+| Use it to                                          | Use something else when                |
+| -------------------------------------------------- | -------------------------------------- |
+| Load cards, lists and tables whose layout is known | The wait is under ~300ms: show nothing |
+| Keep the page stable during the first fetch        | The layout is unknown: use **Spinner** |
+
+<Canvas of={Stories.Card} />
+
+## Animation
+
+`shimmer` (default) sweeps a light band every 2s; `pulse` fades; `none` is static. Both stop under reduced motion.
+
+## Accessibility
+
+Skeleton shapes are hidden from screen readers. Mark the loading region with `aria-busy` (SkeletonCard does) and
+announce when content has loaded.
+
+## Tokens
+
+`surface-tertiary` (70%), `radius-sm` `radius-lg` `radius-full`.

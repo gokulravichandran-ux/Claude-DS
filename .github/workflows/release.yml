@@ -24,9 +24,14 @@ jobs:
           cache: npm
           registry-url: https://npm.pkg.github.com
           scope: '@gokulravichandran-ux'
+      - name: Skip while the package is private (until the first release step)
+        id: pkg
+        run: echo "private=$(node -p "require('./package.json').private === true")" >> "$GITHUB_OUTPUT"
       - run: npm ci
+        if: steps.pkg.outputs.private != 'true'
       # With pending changesets: opens a "Version packages" PR. When that PR is merged: publishes to GitHub Packages.
       - uses: changesets/action@v2
+        if: steps.pkg.outputs.private != 'true'
         with:
           publish-script: npm run release
           pr-title: 'Release: version packages'
