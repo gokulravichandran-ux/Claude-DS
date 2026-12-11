@@ -1,0 +1,35 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Input.stories';
+
+<Meta of={Stories} />
+
+# Input, Input Group and Textarea
+
+The bare field controls. Most of the time use **Text Field**, which adds the label, description and error. Use these
+directly only when a visible label is impossible (then give an `aria-label`).
+
+<Canvas of={Stories.Primary} />
+<Controls of={Stories.Primary} />
+
+## States
+
+<Canvas of={Stories.WithValue} />
+<Canvas of={Stories.Invalid} />
+<Canvas of={Stories.Disabled} />
+<Canvas of={Stories.Secondary} />
+<Canvas of={Stories.StartIcon} />
+
+## Input Group (prefix and suffix)
+
+Fixed text the user should not type, such as `https://` or a unit. Addon text is not part of the value; repeat it in
+the label when it matters ("Price in USD").
+
+<Canvas of={Stories.InputGroup} />
+
+## Textarea
+
+<Canvas of={Stories.TextareaBox} />
+
+## Tokens
+
+Same as Text Field.
