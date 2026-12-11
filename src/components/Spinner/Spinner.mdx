@@ -1,0 +1,39 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Spinner.stories';
+
+<Meta of={Stories} />
+
+# Spinner
+
+Shows that something is loading when the wait is short or its length is unknown.
+
+```tsx
+<Spinner size="md" color="accent" label="Loading invoices" />
+```
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />
+
+## When to use
+
+| Use it to                              | Use something else when                                     |
+| -------------------------------------- | ----------------------------------------------------------- |
+| Show a short wait after an action      | The layout of the coming content is known: use **Skeleton** |
+| Load a small region such as a card     | Progress can be measured: use a progress bar                |
+| Mark a button as pending (`isPending`) |                                                             |
+
+## Colours and sizes
+
+`current` inherits the text colour (inside buttons). Sizes: `sm` 16 · `md` 24 · `lg` 32 · `xl` 40.
+
+<Canvas of={Stories.Colors} />
+<Canvas of={Stories.Sizes} />
+
+## Accessibility
+
+- `role="status"` with a label ("Loading" by default); pass `label` for context.
+- The animation stops when the user prefers reduced motion.
+
+## Tokens
+
+`accent` `success` `warning` `danger` (or the current text colour).

@@ -1,0 +1,42 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Badge.stories';
+
+<Meta of={Stories} />
+
+# Badge
+
+A small count or status marker attached to an icon, avatar or button.
+
+```tsx
+<BadgeAnchor>
+  <IconButton icon={<BellIcon />} aria-label="Notifications, 3 unread" />
+  <Badge size="sm" color="danger" placement="top-right" aria-hidden="true">
+    3
+  </Badge>
+</BadgeAnchor>
+```
+
+<Canvas of={Stories.Primary} />
+<Controls of={Stories.Primary} />
+
+## When to use
+
+Unread counts, presence or "new" markers. If the label is a word, use **Chip**.
+
+<Canvas of={Stories.Variants} />
+<Canvas of={Stories.Sizes} />
+<Canvas of={Stories.OnIconButton} />
+
+## Accessibility
+
+Badges are visual. Put the count in the parent's accessible name ("Notifications, 3 unread") and hide the badge with
+`aria-hidden`.
+
+## Do's and don'ts
+
+- **Do** cap long counts ("99+").
+- **Don't** put sentences in a badge, or badge everything.
+
+## Tokens
+
+Colour roles as Chip, plus `background` for the 1px ring, `radius-xl` `radius-2xl` `radius-3xl`, `text-2xs` `text-xs` `text-sm`.

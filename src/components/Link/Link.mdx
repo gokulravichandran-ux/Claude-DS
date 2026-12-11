@@ -1,0 +1,43 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Link.stories';
+
+<Meta of={Stories} />
+
+# Link
+
+Takes people to another page, section or resource. **Links go places; buttons do things.**
+
+```tsx
+<Link href="/billing">View billing history</Link>
+<Link href="https://status.example.com" isExternal>Status page</Link>
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+Use it to navigate or to reference related content in text. If it performs an action (save, delete), use **Button**.
+
+<Canvas of={Stories.InText} />
+
+## External and disabled
+
+`isExternal` opens a new tab, shows the external icon and tells screen readers "(opens in a new tab)".
+
+<Canvas of={Stories.External} />
+<Canvas of={Stories.Disabled} />
+
+## Accessibility
+
+- Renders an `<a href>`, so middle-click and "open in new tab" work.
+- Link text must make sense on its own: never "click here".
+- Hover underlines (1.5px, offset 4px); keyboard focus shows the focus ring.
+
+## Content
+
+Describe the destination: "View billing history", not "Learn more".
+
+## Tokens
+
+`link` `muted` `radius-xl` `focus-ring` `disabled-opacity`

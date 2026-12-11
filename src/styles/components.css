@@ -1,0 +1,63 @@
+/* Component styles that need structural selectors. Token references only. */
+
+/* Button Group: joined buttons with pill outer corners and a divider at 15% of the label colour. */
+.cds-button-group {
+  display: inline-flex;
+  align-items: center;
+}
+.cds-button-group[data-orientation='vertical'] {
+  flex-direction: column;
+}
+.cds-button-group > [data-slot='button'] {
+  position: relative;
+  border-radius: 0;
+}
+.cds-button-group > [data-slot='button']:active {
+  transform: none;
+}
+.cds-button-group > [data-slot='button']:focus-visible {
+  z-index: 10;
+}
+.cds-button-group[data-orientation='horizontal'] > [data-slot='button']:first-child {
+  border-start-start-radius: var(--radius-3xl);
+  border-end-start-radius: var(--radius-3xl);
+}
+.cds-button-group[data-orientation='horizontal'] > [data-slot='button']:last-child {
+  border-start-end-radius: var(--radius-3xl);
+  border-end-end-radius: var(--radius-3xl);
+}
+.cds-button-group[data-orientation='vertical'] > [data-slot='button']:first-child {
+  border-start-start-radius: var(--radius-3xl);
+  border-start-end-radius: var(--radius-3xl);
+}
+.cds-button-group[data-orientation='vertical'] > [data-slot='button']:last-child {
+  border-end-start-radius: var(--radius-3xl);
+  border-end-end-radius: var(--radius-3xl);
+}
+.cds-button-group > [data-slot='button']:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  background-color: currentColor;
+  opacity: 0.15;
+  border-radius: var(--radius-sm);
+}
+.cds-button-group[data-orientation='horizontal'] > [data-slot='button']:not(:first-child)::before {
+  inset-inline-start: -1px;
+  top: 25%;
+  width: var(--border-width);
+  height: 50%;
+}
+.cds-button-group[data-orientation='vertical'] > [data-slot='button']:not(:first-child)::before {
+  top: -1px;
+  inset-inline-start: 25%;
+  height: var(--border-width);
+  width: 50%;
+}
+/* Outline buttons share borders instead of doubling them. */
+.cds-button-group[data-orientation='horizontal'] > [data-variant='outline']:not(:last-child) {
+  border-inline-end-width: 0;
+}
+.cds-button-group[data-orientation='vertical'] > [data-variant='outline']:not(:last-child) {
+  border-bottom-width: 0;
+}

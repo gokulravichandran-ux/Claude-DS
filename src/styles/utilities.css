@@ -1,0 +1,15 @@
+/* Hand-written utilities. Token references only. */
+
+/* Keyboard focus ring with a gap in the page colour (Figma effect style focus/ring). */
+@utility focus-ring {
+  box-shadow: var(--focus-ring);
+}
+/* Focus ring flush against fields (Figma effect style focus/field-ring). */
+@utility focus-field-ring {
+  box-shadow: var(--focus-field-ring);
+}
+/* Disabled controls: Figma disabled-opacity, not interactive. */
+@utility status-disabled {
+  opacity: var(--disabled-opacity);
+  pointer-events: none;
+}

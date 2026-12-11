@@ -1,0 +1,93 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Button.stories';
+
+<Meta of={Stories} />
+
+# Button
+
+Starts an action or confirms a decision: saving, submitting, opening a dialog. **Buttons do things; links go places.**
+
+```tsx
+import { Button, IconButton } from '@gokulravichandran-ux/claude-ds';
+
+<Button variant="primary" onClick={save}>
+  Save changes
+</Button>;
+```
+
+<Canvas of={Stories.Primary} />
+<Controls of={Stories.Primary} />
+
+## When to use
+
+| Use it to                              | Use something else when                                        |
+| -------------------------------------- | -------------------------------------------------------------- |
+| Submit a form or save changes          | It navigates to another page: use **Link**                     |
+| Confirm or cancel inside a dialog      | It turns a setting on or off: use **Switch**                   |
+| Trigger an action in a toolbar or card | It picks one of several options: use **Tabs** or a radio group |
+| Open a menu, popover or modal          |                                                                |
+
+## Variants
+
+One primary button per view. Rank the rest by emphasis: secondary, tertiary, then ghost or outline.
+
+| `variant`     | When to use                                    |
+| ------------- | ---------------------------------------------- |
+| `primary`     | The single most important action in a view     |
+| `secondary`   | An important alternative; accent-tinted label  |
+| `tertiary`    | Neutral actions such as Cancel or Back         |
+| `outline`     | Medium-low emphasis where a visible edge helps |
+| `ghost`       | Low emphasis: toolbars, repeated row actions   |
+| `danger`      | Destructive and irreversible actions           |
+| `danger-soft` | Destructive actions that are less final        |
+
+<Canvas of={Stories.Secondary} />
+<Canvas of={Stories.Tertiary} />
+<Canvas of={Stories.Outline} />
+<Canvas of={Stories.Ghost} />
+<Canvas of={Stories.Danger} />
+<Canvas of={Stories.DangerSoft} />
+
+## Sizes
+
+`sm` 32px for dense tables and toolbars · `md` 36px default · `lg` 40px for hero areas.
+
+<Canvas of={Stories.Sizes} />
+
+## Icons, pending and disabled
+
+<Canvas of={Stories.WithIcons} />
+<Canvas of={Stories.Pending} />
+<Canvas of={Stories.Disabled} />
+
+## Icon Button
+
+A square button with one icon. **Always give it an `aria-label`** that names the action ("Edit invoice", not "Pencil"),
+and ideally a Tooltip.
+
+<Canvas of={Stories.IconOnly} />
+
+## Accessibility
+
+- Renders a native `<button>` (`type="button"` by default), so Enter and Space activate it.
+- The focus ring appears for keyboard focus only.
+- `isPending` keeps the button focusable and announced (`aria-busy`) while ignoring presses.
+- **Known contrast issue:** white on accent (3.59:1) and on danger (3.48:1) is below WCAG AA 4.5:1. This is inherited
+  from the tokens; fix it in Figma (darken accent/danger) and sync.
+
+## Do's and don'ts
+
+- **Do** pair one primary action with a quieter alternative; put the primary last.
+- **Don't** place two primary buttons side by side.
+- **Do** reserve danger for destructive actions and name the object ("Delete project").
+- **Don't** use an icon-only button for an unfamiliar action; give it a label.
+
+## Content
+
+Sentence case, one to three words, starting with a verb. Pending labels use the -ing form: "Saving".
+
+## Tokens
+
+`accent` `accent-hover` `accent-foreground` `accent-soft-foreground` `default` `default-hover` `default-foreground`
+`default-soft-hover` `danger` `danger-hover` `danger-foreground` `danger-soft` `danger-soft-hover`
+`danger-soft-foreground` `border` `radius-3xl` `text-sm` `text-base` `focus-ring` `disabled-opacity`

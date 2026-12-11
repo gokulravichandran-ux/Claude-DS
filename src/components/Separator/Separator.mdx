@@ -1,0 +1,27 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Separator.stories';
+
+<Meta of={Stories} />
+
+# Separator
+
+A thin line that separates groups of content when spacing alone is not enough.
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## Variants
+
+Use the lightest line that still reads. `secondary` and `tertiary` are for surfaces where the default disappears.
+
+<Canvas of={Stories.Secondary} />
+<Canvas of={Stories.Tertiary} />
+<Canvas of={Stories.Vertical} />
+
+## Accessibility
+
+`role="separator"` with `aria-orientation`. Purely visual lines use `isDecorative` (hidden from screen readers).
+
+## Tokens
+
+`separator` `separator-secondary` `separator-tertiary` `radius-sm`

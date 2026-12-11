@@ -1,0 +1,42 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './ButtonGroup.stories';
+
+<Meta of={Stories} />
+
+# Button Group
+
+Joins related buttons into one control: pill outer corners, square inner corners and a thin divider at 15% of the
+label colour.
+
+```tsx
+<ButtonGroup variant="tertiary" aria-label="View">
+  <Button>Day</Button>
+  <Button>Week</Button>
+  <Button>Month</Button>
+</ButtonGroup>
+```
+
+<Canvas of={Stories.Tertiary} />
+<Controls of={Stories.Tertiary} />
+
+## When to use
+
+Use it for toolbars and closely related actions. To pick one view of several, use **Tabs**.
+
+## Variants
+
+The group's `variant` applies to every Button inside unless a Button sets its own.
+
+<Canvas of={Stories.Outline} />
+<Canvas of={Stories.Primary} />
+<Canvas of={Stories.Vertical} />
+
+## Accessibility
+
+- Rendered as `role="group"`; give it an `aria-label` that names the set.
+- Each Button stays a separate Tab stop.
+- Outline buttons share their borders instead of doubling them.
+
+## Tokens
+
+`radius-3xl` `radius-sm` `border-width` and the Button tokens.
