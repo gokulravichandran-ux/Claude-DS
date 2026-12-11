@@ -1,0 +1,40 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './SearchField.stories';
+
+<Meta of={Stories} />
+
+# Search Field
+
+A text field for searching or filtering, with a search icon and a clear button.
+
+```tsx
+<SearchField aria-label="Search invoices" placeholder="Search invoices…" onSubmit={search} />
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+Search a page, table or list, or filter as people type. To choose from a short known list, use **Select**.
+
+<Canvas of={Stories.WithValue} />
+<Canvas of={Stories.Secondary} />
+<Canvas of={Stories.WithLabel} />
+
+## Keyboard
+
+| Key   | Action                              |
+| ----- | ----------------------------------- |
+| Enter | Submits (`onSubmit`)                |
+| Esc   | Clears the value (`onClear`)        |
+| Tab   | Moves to the clear button, then out |
+
+## Accessibility
+
+Renders `type="search"` (role searchbox). Give it a visible `label` or an `aria-label`. The clear button is named
+"Clear search". Announce result counts after filtering.
+
+## Tokens
+
+Field tokens plus `muted` for the icon and clear button.

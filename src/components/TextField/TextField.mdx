@@ -1,0 +1,64 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './TextField.stories';
+
+<Meta of={Stories} />
+
+# Text Field
+
+A labelled text input with an optional description and error message. `multiline` turns it into a textarea.
+
+```tsx
+<TextField label="Email" type="email" isRequired description="We will never share it." />
+<TextField label="Email" isInvalid errorMessage="Enter a valid email address" />
+<TextField label="Notes" multiline rows={4} />
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+| Use it to                                    | Use something else when                           |
+| -------------------------------------------- | ------------------------------------------------- |
+| Collect short free text: names, emails, URLs | The answer is one of a known list: use **Select** |
+| Collect longer text (`multiline`)            | It is a search query: use **Search Field**        |
+
+## Description, required, invalid, disabled
+
+The description hides while the field is invalid; the error replaces it and is linked to the input.
+
+<Canvas of={Stories.WithDescription} />
+<Canvas of={Stories.Required} />
+<Canvas of={Stories.Invalid} />
+<Canvas of={Stories.Disabled} />
+
+## Icons, prefix and suffix
+
+`startIcon` hints at the value type; `endIcon` holds a status or a small action such as show/hide password.
+`prefix` / `suffix` attach fixed text (Figma **Input Group**).
+
+<Canvas of={Stories.WithIcons} />
+<Canvas of={Stories.PrefixSuffix} />
+
+## Variants and multiline
+
+`primary` on the page, `secondary` on cards and surfaces.
+
+<Canvas of={Stories.Secondary} />
+<Canvas of={Stories.Multiline} />
+
+## Accessibility
+
+- The label is a real `<label for>`; description and error are linked with `aria-describedby`.
+- Invalid fields get `aria-invalid` and `aria-errormessage`; required fields get `required`.
+- The focus ring shows when the text input itself is focused, not when a button inside the field is.
+- **Known contrast issue:** danger error text on the page background is below 4.5:1 (inherited token).
+
+## Content
+
+Labels are short nouns ("Email"). Placeholders show an example, never the label. Errors say how to fix it.
+
+## Tokens
+
+`field-background` `field-hover` `field-focus` `field-foreground` `field-placeholder` `fill` `fill-hover` `danger`
+`muted` `field-radius` `shadow-field` `focus-field-ring` `text-sm` `text-xs`.

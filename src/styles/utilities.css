@@ -13,3 +13,14 @@
   opacity: var(--disabled-opacity);
   pointer-events: none;
 }
+
+/* Invalid field (Figma Input state=invalid): 1px danger outline; focused: the field focus ring in danger. */
+@utility invalid-field {
+  outline: var(--border-width) solid var(--danger);
+  outline-offset: calc(var(--border-width) * -1);
+  &:focus,
+  &:has(input:focus) {
+    outline: none;
+    box-shadow: 0 0 0 var(--spacing-0-5) var(--danger);
+  }
+}
