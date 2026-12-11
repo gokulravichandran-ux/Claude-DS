@@ -3,7 +3,7 @@
 A React design system built from the **Claude DS** Figma file: tokens, components and patterns written
 from scratch, documented in Storybook and published as a package.
 
-- **Storybook:** https://gokulravichandran-ux.github.io/claude-ds/ (published from `main`)
+- **Storybook:** https://gokulravichandran-ux.github.io/Claude-DS/ (published from `main`)
 - **Package:** `@gokulravichandran-ux/claude-ds` on GitHub Packages (from the first release)
 
 ## Getting started (contributors)

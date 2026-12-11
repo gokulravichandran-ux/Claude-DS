@@ -1,0 +1,141 @@
+/*
+ * GENERATED FILE. DO NOT EDIT.
+ * Source: figma/tokens.json (Figma file "Claude DS"). Regenerate: npm run tokens
+ */
+
+/* static: emit every token as a CSS variable, even if no utility uses it yet */
+@theme static {
+  /* Only Claude DS tokens: remove Tailwind defaults */
+  --color-*: initial;
+  --radius-*: initial;
+  --text-*: initial;
+  --font-weight-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+
+  /* Spacing unit: p-4 = 4 × spacing/1 */
+  --spacing: 4px;
+
+  /* Font family */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius */
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-4xl: 32px;
+  --radius: 8px;
+  --radius-full: calc(infinity * 1px);
+  --radius-lg: 8px;
+  --radius-md: 6px;
+  --radius-sm: 4px;
+  --radius-xl: 12px;
+  --radius-xs: 2px;
+
+  /* Font size and line height */
+  --text-2xl--line-height: 32px;
+  --text-2xl: 24px;
+  --text-3xl--line-height: 36px;
+  --text-3xl: 30px;
+  --text-4xl--line-height: 40px;
+  --text-4xl: 36px;
+  --text-base--line-height: 24px;
+  --text-base: 16px;
+  --text-lg--line-height: 28px;
+  --text-lg: 18px;
+  --text-sm--line-height: 20px;
+  --text-sm: 14px;
+  --text-xl--line-height: 28px;
+  --text-xl: 20px;
+  --text-xs--line-height: 16px;
+  --text-xs: 12px;
+  --text-2xs: 10px;
+  --text-2xs--line-height: 14px;
+
+  /* Font weight */
+  --font-weight-bold: 700;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+}
+
+/* Theme colours and shadows switch with Light/Dark, so utilities point at the runtime variables. */
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-foreground: var(--accent-soft-foreground);
+  --color-accent-soft-hover: var(--accent-soft-hover);
+  --color-backdrop: var(--backdrop);
+  --color-background: var(--background);
+  --color-background-inverse: var(--background-inverse);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-tertiary: var(--background-tertiary);
+  --color-border: var(--border);
+  --color-border-secondary: var(--border-secondary);
+  --color-border-tertiary: var(--border-tertiary);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-soft-foreground: var(--danger-soft-foreground);
+  --color-danger-soft-hover: var(--danger-soft-hover);
+  --color-default: var(--default);
+  --color-default-foreground: var(--default-foreground);
+  --color-default-hover: var(--default-hover);
+  --color-default-soft: var(--default-soft);
+  --color-default-soft-foreground: var(--default-soft-foreground);
+  --color-default-soft-hover: var(--default-soft-hover);
+  --color-field-background: var(--field-background);
+  --color-field-border: var(--field-border);
+  --color-field-border-focus: var(--field-border-focus);
+  --color-field-border-hover: var(--field-border-hover);
+  --color-field-focus: var(--field-focus);
+  --color-field-foreground: var(--field-foreground);
+  --color-field-hover: var(--field-hover);
+  --color-field-placeholder: var(--field-placeholder);
+  --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
+  --color-focus: var(--focus);
+  --color-foreground: var(--foreground);
+  --color-link: var(--link);
+  --color-muted: var(--muted);
+  --color-overlay: var(--overlay);
+  --color-overlay-foreground: var(--overlay-foreground);
+  --color-segment: var(--segment);
+  --color-segment-foreground: var(--segment-foreground);
+  --color-separator: var(--separator);
+  --color-separator-secondary: var(--separator-secondary);
+  --color-separator-tertiary: var(--separator-tertiary);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-hover: var(--success-hover);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-success-soft-hover: var(--success-soft-hover);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-secondary-foreground: var(--surface-secondary-foreground);
+  --color-surface-tertiary: var(--surface-tertiary);
+  --color-surface-tertiary-foreground: var(--surface-tertiary-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-hover: var(--warning-hover);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
+  --color-warning-soft-hover: var(--warning-soft-hover);
+
+  --shadow-surface: var(--surface-shadow);
+  --shadow-field: var(--field-shadow);
+  --shadow-overlay: var(--overlay-shadow);
+}

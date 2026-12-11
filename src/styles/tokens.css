@@ -1,0 +1,227 @@
+/*
+ * GENERATED FILE. DO NOT EDIT.
+ * Source: figma/tokens.json (Figma file "Claude DS"). Regenerate: npm run tokens
+ */
+
+:root {
+  /* Primitives (never use directly in components) */
+  --amber-782: #f5a524;
+  --amber-820: #f7b750;
+  --black: #000000;
+  --blue-620: #0485f7;
+  --eclipse: #18181b;
+  --gray-120: #060607;
+  --gray-250: #212124;
+  --gray-257: #232325;
+  --gray-272: #262728;
+  --gray-274: #27272a;
+  --gray-280: #28282c;
+  --gray-396: #46464c;
+  --gray-552: #71717a;
+  --gray-705: #9f9fa9;
+  --gray-900: #dedee0;
+  --gray-920: #e4e4e7;
+  --gray-937: #eaeaeb;
+  --gray-940: #ebebec;
+  --gray-952: #efeff0;
+  --gray-970: #f5f5f5;
+  --green-733: #17c964;
+  --red-594: #db3b3e;
+  --red-653: #ff383c;
+  --snow: #fcfcfc;
+  --transparent: #00000000;
+  --white: #ffffff;
+
+  /* Dimensions */
+  --border-width: 1px;
+  --disabled-opacity: 0.5;
+  --dropdown-radius: min(32px, calc(var(--radius-2xl) + var(--spacing) * 1.5));
+  --field-border-width: 0px;
+  --field-radius: 12px;
+  --leading-6: calc(var(--spacing) * 6);
+  --ring-offset-width: 2px;
+  --table-radius: min(32px, calc(var(--radius) * 2.5));
+  --spacing-0: calc(var(--spacing) * 0);
+  --spacing-0-5: calc(var(--spacing) * 0.5);
+  --spacing-1: calc(var(--spacing) * 1);
+  --spacing-1-5: calc(var(--spacing) * 1.5);
+  --spacing-10: calc(var(--spacing) * 10);
+  --spacing-12: calc(var(--spacing) * 12);
+  --spacing-16: calc(var(--spacing) * 16);
+  --spacing-2: calc(var(--spacing) * 2);
+  --spacing-2-5: calc(var(--spacing) * 2.5);
+  --spacing-3: calc(var(--spacing) * 3);
+  --spacing-3-5: calc(var(--spacing) * 3.5);
+  --spacing-4: calc(var(--spacing) * 4);
+  --spacing-5: calc(var(--spacing) * 5);
+  --spacing-6: calc(var(--spacing) * 6);
+  --spacing-7: calc(var(--spacing) * 7);
+  --spacing-8: calc(var(--spacing) * 8);
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --accent: var(--blue-620);
+  --accent-foreground: var(--snow);
+  --accent-hover: #3592f9;
+  --accent-soft: #0485f726;
+  --accent-soft-foreground: #1e63ae;
+  --accent-soft-hover: #0485f733;
+  --backdrop: #00000080;
+  --background: var(--gray-970);
+  --background-inverse: var(--foreground);
+  --background-secondary: #ebebeb;
+  --background-tertiary: #e1e1e1;
+  --border: var(--gray-900);
+  --border-secondary: #c6c6c7;
+  --border-tertiary: #a8a8a9;
+  --chart-1: var(--accent);
+  --chart-2: var(--success);
+  --chart-3: var(--warning);
+  --chart-4: var(--danger);
+  --chart-5: var(--muted);
+  --danger: var(--red-653);
+  --danger-foreground: var(--snow);
+  --danger-hover: #ff5a54;
+  --danger-soft: #ff383c26;
+  --danger-soft-foreground: #a43433;
+  --danger-soft-hover: #ff383c33;
+  --default: var(--gray-940);
+  --default-foreground: var(--eclipse);
+  --default-hover: #e1e1e2;
+  --default-soft: #ebebec80;
+  --default-soft-foreground: var(--default-foreground);
+  --default-soft-hover: #ebebec99;
+  --field-background: var(--white);
+  --field-border: var(--transparent);
+  --field-border-focus: #18181b38;
+  --field-border-hover: #18181b1a;
+  --field-focus: #ffffff;
+  --field-foreground: var(--eclipse);
+  --field-hover: #f9f9f9eb;
+  --field-placeholder: var(--muted);
+  --fill: #18181b0b;
+  --fill-hover: #18181b12;
+  --focus: var(--accent);
+  --foreground: var(--eclipse);
+  --link: var(--foreground);
+  --muted: var(--gray-552);
+  --overlay: var(--white);
+  --overlay-foreground: var(--foreground);
+  --segment: var(--white);
+  --segment-foreground: var(--eclipse);
+  --separator: var(--gray-920);
+  --separator-secondary: #d8d8d8;
+  --separator-tertiary: #cdcdce;
+  --shadow-drop: #0000000a;
+  --shadow-ring: #0000000a;
+  --success: var(--green-733);
+  --success-foreground: var(--eclipse);
+  --success-hover: #21b55d;
+  --success-soft: #17c96426;
+  --success-soft-foreground: #2b7745;
+  --success-soft-hover: #17c96433;
+  --surface: var(--white);
+  --surface-foreground: var(--foreground);
+  --surface-hover: #eaeaea;
+  --surface-secondary: var(--gray-952);
+  --surface-secondary-foreground: var(--foreground);
+  --surface-tertiary: var(--gray-937);
+  --surface-tertiary-foreground: var(--foreground);
+  --warning: var(--amber-782);
+  --warning-foreground: var(--eclipse);
+  --warning-hover: #dc952a;
+  --warning-soft: #f5a52426;
+  --warning-soft-foreground: #855f2e;
+  --warning-soft-hover: #f5a52433;
+}
+
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+  --accent: var(--blue-620);
+  --accent-foreground: var(--snow);
+  --accent-hover: #3592f9;
+  --accent-soft: #0485f71f;
+  --accent-soft-foreground: #61a8fb;
+  --accent-soft-hover: #0485f729;
+  --backdrop: #00000099;
+  --background: var(--gray-120);
+  --background-inverse: var(--foreground);
+  --background-secondary: #0c0c0e;
+  --background-tertiary: #131316;
+  --border: var(--gray-280);
+  --border-secondary: #434345;
+  --border-tertiary: #5c5c5f;
+  --chart-1: var(--accent);
+  --chart-2: var(--success);
+  --chart-3: var(--warning);
+  --chart-4: var(--danger);
+  --chart-5: var(--muted);
+  --danger: var(--red-594);
+  --danger-foreground: var(--snow);
+  --danger-hover: #e15451;
+  --danger-soft: #db3b3e26;
+  --danger-soft-foreground: #eb7872;
+  --danger-soft-hover: #db3b3e33;
+  --default: var(--gray-274);
+  --default-foreground: var(--snow);
+  --default-hover: #2e2e31;
+  --default-soft: #27272a80;
+  --default-soft-foreground: var(--default-foreground);
+  --default-soft-hover: #27272a99;
+  --field-background: var(--eclipse);
+  --field-border: var(--transparent);
+  --field-border-focus: #fcfcfc38;
+  --field-border-hover: #fcfcfc1a;
+  --field-focus: #18181b;
+  --field-foreground: var(--foreground);
+  --field-hover: #1c1c1feb;
+  --field-placeholder: var(--muted);
+  --fill: #fcfcfc17;
+  --fill-hover: #fcfcfc1f;
+  --focus: var(--accent);
+  --foreground: var(--snow);
+  --link: var(--foreground);
+  --muted: var(--gray-705);
+  --overlay: var(--eclipse);
+  --overlay-foreground: var(--foreground);
+  --segment: var(--gray-396);
+  --segment-foreground: var(--foreground);
+  --separator: var(--gray-250);
+  --separator-secondary: #343437;
+  --separator-tertiary: #3c3c3f;
+  --shadow-drop: #00000066;
+  --shadow-ring: #ffffff24;
+  --success: var(--green-733);
+  --success-foreground: var(--eclipse);
+  --success-hover: #21b55d;
+  --success-soft: #17c9641f;
+  --success-soft-foreground: #74d88f;
+  --success-soft-hover: #17c96429;
+  --surface: var(--eclipse);
+  --surface-foreground: var(--foreground);
+  --surface-hover: #27272a;
+  --surface-secondary: var(--gray-257);
+  --surface-secondary-foreground: var(--foreground);
+  --surface-tertiary: var(--gray-272);
+  --surface-tertiary-foreground: var(--foreground);
+  --warning: var(--amber-820);
+  --warning-foreground: var(--eclipse);
+  --warning-hover: #dea54c;
+  --warning-soft: #f7b7501f;
+  --warning-soft-foreground: #f9cb86;
+  --warning-soft-hover: #f7b75029;
+}
+
+:root,
+[data-theme],
+.dark {
+  /* Effects */
+  --surface-shadow: 0px 0px 0px 1px var(--shadow-ring), 0px 1px 2px 0px var(--shadow-drop);
+  --field-shadow: 0px 0px 0px 1px var(--shadow-ring), 0px 1px 2px 0px var(--shadow-drop);
+  --overlay-shadow: 0px 2px 8px 0px #0000000f, 0px -6px 12px 0px #00000008, 0px 14px 28px 0px #00000014;
+  --focus-ring: 0px 0px 0px 2px var(--background), 0px 0px 0px 4px var(--focus);
+  --focus-field-ring: 0px 0px 0px 2px var(--focus);
+}
