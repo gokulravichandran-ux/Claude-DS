@@ -29,6 +29,8 @@ This repo is the code side of the **Claude DS** design system. The design side i
 
 ## Checks that must pass (CI runs all of them)
 
+Run `npm run verify` before every push (all checks below except the visual test). Never push after running only part of it.
+
 ```bash
 npm run format:check && npm run lint && npm run typecheck
 npx vitest run --project unit        # scripts and pure logic

@@ -46,7 +46,8 @@
     "release": "npm run build && changeset publish",
     "tokens": "node scripts/tokens/generate.ts",
     "tokens:check": "node scripts/tokens/generate.ts --check",
-    "tokens:checksum": "node scripts/tokens/checksum.ts"
+    "tokens:checksum": "node scripts/tokens/checksum.ts",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run tokens:check && vitest run && npm run build && npm run build-storybook"
   },
   "peerDependencies": {
     "react": "^19.0.0",
