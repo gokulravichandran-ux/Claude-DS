@@ -47,7 +47,9 @@
     "tokens": "node scripts/tokens/generate.ts",
     "tokens:check": "node scripts/tokens/generate.ts --check",
     "tokens:checksum": "node scripts/tokens/checksum.ts",
-    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run tokens:check && vitest run && npm run build && npm run build-storybook"
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run tokens:check && npm run icons:check && vitest run && npm run build && npm run build-storybook",
+    "icons": "node scripts/icons/generate.ts",
+    "icons:check": "node scripts/icons/generate.ts --check"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -57,6 +59,7 @@
     "@changesets/cli": "^3.1.0",
     "@eslint/js": "^10.0.1",
     "@fontsource/inter": "^5.3.1",
+    "@gravity-ui/icons": "^2.24.1",
     "@playwright/test": "^1.66.0",
     "@storybook/addon-a11y": "^11.0.5",
     "@storybook/addon-docs": "^11.0.5",
@@ -77,6 +80,7 @@
     "prettier": "^3.10.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "simple-icons": "^16.40.0",
     "storybook": "^11.0.5",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",

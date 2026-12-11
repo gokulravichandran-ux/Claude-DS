@@ -1,6 +1,6 @@
 // Read-only view of the committed Figma snapshot for documentation pages.
 import snapshot from '../../figma/tokens.json';
-import { cssName, type Snapshot, type Variable } from '../../scripts/tokens/naming.ts';
+import { cssName, effectName, type Snapshot, type Variable } from '../../scripts/tokens/naming.ts';
 
 const data = snapshot as unknown as Snapshot;
 
@@ -31,3 +31,69 @@ export const themeColors: ColorToken[] = (data.collections.find((c) => c.name ==
 
 export const colorGroups = [...new Set(themeColors.map((c) => c.group))];
 export const exportedAt = data.exportedAt;
+
+const dims = data.collections.find((c) => c.name === 'Dimensions')?.variables ?? [];
+
+export interface TextStyleToken {
+  name: string;
+  description: string;
+  fontSize: number;
+  lineHeight: string;
+  weight: string;
+  style: { fontSize: string; lineHeight: string; fontWeight: string };
+}
+const weightVar: Record<string, string> = {
+  Regular: 'normal',
+  Medium: 'medium',
+  'Semi Bold': 'semibold',
+  Bold: 'bold',
+};
+export const textStyles: TextStyleToken[] = data.textStyles.map((s) => {
+  const step = (s.name.split('/')[0] ?? '').replace(/^text-/, '');
+  const weight = weightVar[s.fontStyle] ?? 'normal';
+  const leading = s.bound.lineHeight?.startsWith('leading/')
+    ? `var(--${s.bound.lineHeight.replace('/', '-')})`
+    : null;
+  return {
+    name: s.name,
+    description: s.description,
+    fontSize: s.fontSize,
+    lineHeight: String(s.lineHeight),
+    weight,
+    style: {
+      fontSize: `var(--text-${step})`,
+      lineHeight: leading ?? `var(--text-${step}--line-height)`,
+      fontWeight: `var(--font-weight-${weight})`,
+    },
+  };
+});
+
+export interface DimensionToken {
+  figma: string;
+  css: string;
+  value: number;
+  description: string;
+}
+const dimension = (prefix: string): DimensionToken[] =>
+  dims
+    .filter((v) => v.name.startsWith(prefix))
+    .map((v) => ({
+      figma: v.name,
+      css: `--${cssName(v)}`,
+      value: Number(v.values.Value),
+      description: v.description,
+    }))
+    .sort((a, b) => a.value - b.value);
+export const spacingTokens = dimension('spacing/');
+export const radiusTokens = [
+  ...dimension('radius/'),
+  ...dimension('field/radius'),
+  ...dimension('dropdown/radius'),
+  ...dimension('table/radius'),
+];
+
+export const effectTokens = data.effectStyles.map((s) => ({
+  figma: s.name,
+  css: `--${effectName(s)}`,
+  description: s.description,
+}));

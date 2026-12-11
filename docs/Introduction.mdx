@@ -42,4 +42,13 @@ the `dark` class to any element) to switch. In Storybook, use the **Theme** tool
 Figma uses **Inter**. The package names it first in `--font-sans` with a system font fallback; load Inter in
 your app (for example with `@fontsource/inter`) to match Figma exactly.
 
-_Status: tokens generated from Figma. Components arrive in the next steps._
+## Icons
+
+```tsx
+import { Icon, HouseIcon } from '@gokulravichandran-ux/claude-ds';
+
+<Icon name="house" />          // by Figma name
+<HouseIcon size={20} title="Home" />  // named component; title makes it readable by screen readers
+```
+
+_Status: tokens, foundations and icons are done. Components arrive in the next steps._

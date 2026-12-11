@@ -50,15 +50,25 @@ Locally, set `CHROME_PATH=/usr/bin/google-chrome` if Playwright's own Chromium i
 - Commands: `npm run tokens` (regenerate), `npm run tokens:check` (CI drift check), `npm run tokens:checksum`.
 - Focus rings are variables, not utilities: `box-shadow: var(--focus-ring)` / `var(--focus-field-ring)`.
 
+## Icons
+
+- Manifest: `figma/icons.json` lists every Figma icon (`Icon/<name>`) in board order with its artwork source
+  (`@gravity-ui/icons`, `simple-icons`, HeroUI, or SVG exported from Figma for custom icons).
+- Generated: `src/icons/icons.generated.tsx` (`HouseIcon`, `LogoXIcon`… and the `icons` registry).
+  Commands: `npm run icons`, `npm run icons:check`.
+- Use `<Icon name="house" />` (matches Figma instance swaps) or the named component. Icons are decorative
+  (`aria-hidden`) unless given a `title`. Colour is `currentColor`; size defaults to 16.
+
 ## Figma sync (triggered by the owner)
 
 1. Run `figma/export-snapshot.js` in the Figma file (Figma MCP `use_figma`), save the JSON pretty-printed as
    `figma/tokens.json`.
 2. Run `figma/checksum.js` in Figma and `npm run tokens:checksum` here; the two must match exactly.
 3. `git diff figma/tokens.json` and list every difference (added, removed, renamed, changed values).
-4. `npm run tokens`; update or add components, stories, docs and tests for structural changes.
-5. Open a pull request with the change summary; CI must be green; the owner reviews and merges.
-6. Add a changeset: patch (fix), minor (new component, variant, token), major (rename or removal).
+4. Run `figma/export-icons.js`; add new icons to `figma/icons.json`, remove deleted ones, then `npm run icons`.
+5. `npm run tokens`; update or add components, stories, docs and tests for structural changes.
+6. Open a pull request with the change summary; CI must be green; the owner reviews and merges.
+7. Add a changeset: patch (fix), minor (new component, variant, token), major (rename or removal).
 
 ## Workflow
 
