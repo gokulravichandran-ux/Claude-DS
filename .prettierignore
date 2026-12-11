@@ -6,3 +6,7 @@ test-results
 package-lock.json
 .changeset/*.md
 CHANGELOG.md
+src/styles/tokens.css
+src/styles/theme.css
+figma/tokens.json
+figma/*.js

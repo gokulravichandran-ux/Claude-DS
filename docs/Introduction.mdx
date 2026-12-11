@@ -32,4 +32,14 @@ npm install @gokulravichandran-ux/claude-ds
 import '@gokulravichandran-ux/claude-ds/styles.css';
 ```
 
-_Status: foundation set up. Tokens and components arrive in the next steps._
+## Light and Dark
+
+Every colour is a Theme role with a Light and a Dark value. Set `data-theme="dark"` on `<html>` (or add
+the `dark` class to any element) to switch. In Storybook, use the **Theme** toolbar button.
+
+## Font
+
+Figma uses **Inter**. The package names it first in `--font-sans` with a system font fallback; load Inter in
+your app (for example with `@fontsource/inter`) to match Figma exactly.
+
+_Status: tokens generated from Figma. Components arrive in the next steps._

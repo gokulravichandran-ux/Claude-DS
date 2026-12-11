@@ -14,7 +14,9 @@
     "isolatedModules": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "types": ["node", "vite/client"]
+    "types": ["node", "vite/client"],
+    "allowImportingTsExtensions": true,
+    "noEmit": true
   },
   "include": ["src", ".storybook", "scripts", "tests", "*.ts", "vitest.shims.d.ts"]
 }

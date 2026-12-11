@@ -29,6 +29,8 @@ This repo is the code side of the **Claude DS** design system. The design side i
 
 ## Checks that must pass (CI runs all of them)
 
+Run `npm run verify` before every push (all checks below except the visual test). Never push after running only part of it.
+
 ```bash
 npm run format:check && npm run lint && npm run typecheck
 npx vitest run --project unit        # scripts and pure logic
@@ -39,13 +41,24 @@ npm run test:visual                  # screenshot comparison, Light and Dark (ba
 
 Locally, set `CHROME_PATH=/usr/bin/google-chrome` if Playwright's own Chromium is not installed.
 
+## Tokens
+
+- Snapshot: `figma/tokens.json` (exported from Figma; never edit by hand).
+- Generated: `src/styles/tokens.css` (CSS variables, Light on `:root`, Dark on `[data-theme="dark"]` / `.dark`) and
+  `src/styles/theme.css` (Tailwind `@theme`; Tailwind's default colours, radii, text sizes and shadows are removed,
+  so only token utilities exist: `bg-accent`, `text-muted`, `rounded-xl`, `shadow-surface`, `text-sm`).
+- Commands: `npm run tokens` (regenerate), `npm run tokens:check` (CI drift check), `npm run tokens:checksum`.
+- Focus rings are variables, not utilities: `box-shadow: var(--focus-ring)` / `var(--focus-field-ring)`.
+
 ## Figma sync (triggered by the owner)
 
-1. Read the Figma file (variables, text styles, effect styles, components with variants and properties).
-2. Compare with the committed snapshot in `figma/` and list every difference.
-3. Regenerate tokens by script; update or add components, stories, docs and tests for structural changes.
-4. Open a pull request with the change summary; CI must be green; the owner reviews and merges.
-5. Add a changeset: patch (fix), minor (new component, variant, token), major (rename or removal).
+1. Run `figma/export-snapshot.js` in the Figma file (Figma MCP `use_figma`), save the JSON pretty-printed as
+   `figma/tokens.json`.
+2. Run `figma/checksum.js` in Figma and `npm run tokens:checksum` here; the two must match exactly.
+3. `git diff figma/tokens.json` and list every difference (added, removed, renamed, changed values).
+4. `npm run tokens`; update or add components, stories, docs and tests for structural changes.
+5. Open a pull request with the change summary; CI must be green; the owner reviews and merges.
+6. Add a changeset: patch (fix), minor (new component, variant, token), major (rename or removal).
 
 ## Workflow
 
