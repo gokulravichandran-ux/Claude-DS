@@ -1,4 +1,5 @@
-// Claude DS public entry point. Components are exported here as they are added.
+// Claude DS public entry point.
 import './styles/index.css';
 
+export * from './components';
 export * from './icons';

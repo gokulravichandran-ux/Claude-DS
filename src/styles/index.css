@@ -1,5 +1,7 @@
-/* Claude DS styles: Tailwind + generated tokens + base. */
+/* Claude DS styles: Tailwind + generated tokens + base + utilities + component styles. */
 @import 'tailwindcss';
 @import './tokens.css';
 @import './theme.css';
 @import './base.css';
+@import './utilities.css';
+@import './components.css';

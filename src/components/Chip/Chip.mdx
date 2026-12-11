@@ -1,0 +1,44 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Chip.stories';
+
+<Meta of={Stories} />
+
+# Chip
+
+A compact, read-only label for a status, category or attribute.
+
+```tsx
+<Chip color="success" variant="soft">
+  Published
+</Chip>
+```
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />
+
+## When to use
+
+Use it for statuses and categories. If people can select or remove it, use **Tag**. For counts on icons, use **Badge**.
+
+## Variants
+
+| `variant`   | Look                        |
+| ----------- | --------------------------- |
+| `primary`   | Solid colour                |
+| `secondary` | Neutral fill, coloured text |
+| `tertiary`  | No fill, coloured text      |
+| `soft`      | Tinted fill, coloured text  |
+
+<Canvas of={Stories.Primary} />
+<Canvas of={Stories.Secondary} />
+<Canvas of={Stories.Tertiary} />
+<Canvas of={Stories.Soft} />
+<Canvas of={Stories.Sizes} />
+
+## Accessibility
+
+Chips are plain text: the label must carry the meaning, never the colour alone.
+
+## Tokens
+
+`accent` `success` `warning` `danger` `default` and their `-soft` and `-foreground` roles, `radius-2xl`, `text-xs`, `text-sm`.
