@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Claude DS
+
+Claude DS is a React design system built from the **Claude DS Figma file**. Figma is the source of
+design decisions; this repository is the source of code.
+
+## How it is organised
+
+- **Foundations**: colours, typography, spacing, radius, shadows and icons, generated from Figma
+  variables and styles.
+- **Components**: written from scratch to match the Figma components, one page per component with
+  every variant and state.
+- **Patterns**: larger building blocks such as Sidebar, Stat Card and charts.
+
+## Rules
+
+1. Every value comes from a token. A Figma variable path with `/` replaced by `-` is its CSS
+   variable: `accent/soft/foreground` → `--accent-soft-foreground`.
+2. Token files are generated from the Figma export. Never edit them by hand.
+3. Changes start in Figma and are synced to code, never the other way round.
+
+## Install
+
+```bash
+npm install @gokulravichandran-ux/claude-ds
+```
+
+```tsx
+import '@gokulravichandran-ux/claude-ds/styles.css';
+```
+
+_Status: foundation set up. Tokens and components arrive in the next steps._
