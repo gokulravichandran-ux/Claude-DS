@@ -1,0 +1,64 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Popover.stories';
+
+<Meta of={Stories} />
+
+# Popover
+
+A small floating panel anchored to a trigger, for extra details or a quick task such as sharing.
+
+```tsx
+<Popover
+  trigger={<Button variant="tertiary">Share</Button>}
+  heading="Share this report"
+  footer={(close) => (
+    <>
+      <Button size="sm" variant="tertiary" onClick={close}>
+        Cancel
+      </Button>
+      <Button size="sm" onClick={copyLink}>
+        Copy link
+      </Button>
+    </>
+  )}
+>
+  Anyone in your workspace with the link can view it.
+</Popover>
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+| Use it for                                  | Use something else when                                 |
+| ------------------------------------------- | ------------------------------------------------------- |
+| A short task or details tied to one control | The task needs the user's full attention: use **Modal** |
+| Content with buttons or links               | It is a one-line hint: use **Tooltip**                  |
+|                                             | It is a list of actions: use **Dropdown**               |
+
+## Placement
+
+`bottom` (default) or `top`; it flips when there is no room.
+
+<Canvas of={Stories.Top} />
+<Canvas of={Stories.BodyOnly} />
+
+## Keyboard
+
+| Key                          | Action                                                     |
+| ---------------------------- | ---------------------------------------------------------- |
+| Enter / Space on the trigger | Opens; focus moves to the first control inside             |
+| Tab / Shift+Tab              | Moves between controls inside (focus stays in the popover) |
+| Esc                          | Closes; focus returns to the trigger                       |
+
+A press outside also closes it.
+
+## Accessibility
+
+The panel is `role="dialog"`, named by the heading (or `aria-label` without one). The trigger gets
+`aria-haspopup="dialog"` and `aria-expanded`.
+
+## Tokens
+
+`overlay` `overlay-foreground` `muted` `shadow-overlay` `radius-3xl` `spacing-4` `spacing-2` `text-sm`.

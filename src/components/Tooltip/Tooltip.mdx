@@ -1,0 +1,46 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Tooltip.stories';
+
+<Meta of={Stories} />
+
+# Tooltip
+
+A short label that appears on hover or keyboard focus to explain a control, most often an icon-only button.
+
+```tsx
+<Tooltip content="Copy link">
+  <IconButton aria-label="Copy link" icon={<CopyIcon />} />
+</Tooltip>
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+| Do                                           | Don't                                                                  |
+| -------------------------------------------- | ---------------------------------------------------------------------- |
+| Name icon-only buttons and explain shortcuts | Put essential information or actions inside (touch users never see it) |
+| Keep it to a few words                       | Use it on disabled controls (they get no hover or focus)               |
+
+## Placement
+
+`top` (default), `bottom`, `left`, `right`. It flips to the opposite side when there is no room.
+
+<Canvas of={Stories.Placements} />
+<Canvas of={Stories.WithoutArrow} />
+
+## Behaviour
+
+- Hover opens after `delay` (1500 ms, from Figma) and closes 500 ms after the pointer leaves (`closeDelay`).
+- Keyboard focus opens it immediately; blur or Esc hides it.
+- Moving the pointer onto the tooltip keeps it open, so it can be read (WCAG 1.4.13).
+
+## Accessibility
+
+`role="tooltip"`, linked to the trigger with `aria-describedby` while open. The trigger keeps its own name
+(`aria-label`): the tooltip adds a description, it does not replace the label.
+
+## Tokens
+
+`overlay` `overlay-foreground` `shadow-overlay` `radius-xl` `spacing-2` `text-xs`.
