@@ -22,7 +22,9 @@ for (const theme of ['light', 'dark'] as const) {
       await page.goto(`/iframe.html?id=${story.id}&viewMode=story&globals=theme:${theme}`);
       await page.waitForLoadState('networkidle');
       await page.evaluate(() => document.fonts.ready);
-      await expect(page.locator('#storybook-root')).toHaveScreenshot(`${story.id}--${theme}.png`);
+      // Stories tagged "overlay" show floating panels rendered outside the story root: capture the viewport.
+      const target = story.tags?.includes('overlay') ? page : page.locator('#storybook-root');
+      await expect(target).toHaveScreenshot(`${story.id}--${theme}.png`);
     });
   }
 }

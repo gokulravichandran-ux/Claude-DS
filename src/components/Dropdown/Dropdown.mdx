@@ -1,0 +1,73 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Dropdown.stories';
+
+<Meta of={Stories} />
+
+# Dropdown
+
+A button that opens a menu of actions. Built from **Dropdown Menu** (the panel) and **Menu Item**, with optional
+**Menu Section** headings and **Menu Separator** lines.
+
+```tsx
+<Dropdown
+  trigger={
+    <Button variant="tertiary" iconEnd={<ChevronDownIcon />}>
+      Options
+    </Button>
+  }
+  onAction={run}
+>
+  <MenuSection title="Actions">
+    <MenuItem id="edit" icon={<PencilIcon />} shortcut="⌘E">
+      Edit
+    </MenuItem>
+    <MenuItem id="duplicate" icon={<CopyIcon />}>
+      Duplicate
+    </MenuItem>
+  </MenuSection>
+  <MenuSeparator />
+  <MenuItem id="delete" variant="danger" icon={<TrashBinIcon />}>
+    Delete
+  </MenuItem>
+</Dropdown>
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+| Do                                                                     | Don't                                    |
+| ---------------------------------------------------------------------- | ---------------------------------------- |
+| Group secondary actions behind one button                              | Hide the main action of a page in a menu |
+| Put destructive items last, after a separator, with `variant="danger"` | Use it to choose a value: use **Select** |
+
+## Menu Item
+
+Props from Figma: `icon`, `shortcut` (a visual hint; the shortcut itself must be handled elsewhere), `variant`
+(`default` | `danger`), `isDisabled`. Disabled items are shown at reduced opacity and skipped by the keyboard.
+The Figma submenu indicator (`showSubmenu`) is not built yet.
+
+<Canvas of={Stories.Menu} />
+
+## Keyboard
+
+| Key                            | Action                                                            |
+| ------------------------------ | ----------------------------------------------------------------- |
+| Enter, Space, ↓ on the trigger | Opens on the first item                                           |
+| ↑ on the trigger               | Opens on the last item                                            |
+| ↑ ↓ / Home End                 | Move between items (wraps)                                        |
+| Letters                        | Jump to the next item starting with them                          |
+| Enter / Space                  | Choose the item; the menu closes and focus returns to the trigger |
+| Esc                            | Closes; focus returns to the trigger                              |
+| Tab                            | Closes and moves on                                               |
+
+## Accessibility
+
+`role="menu"` named by the trigger, items `role="menuitem"`, sections `role="group"` named by their heading.
+The trigger gets `aria-haspopup="menu"` and `aria-expanded`.
+
+## Tokens
+
+`overlay` `overlay-foreground` `default` `danger` `danger-soft` `muted` `separator` `shadow-overlay`
+`dropdown-radius` `radius-2xl` `focus-ring` `disabled-opacity`.

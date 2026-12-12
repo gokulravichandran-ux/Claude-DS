@@ -1,0 +1,69 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Select.stories';
+
+<Meta of={Stories} />
+
+# Select
+
+Choose one option from a list. Built from **Select Trigger**, **Select Popover** and **List Box Item**, with the
+same label, description and error layout as other fields.
+
+```tsx
+<Select label="Country" placeholder="Select a country" onSelectionChange={setCountry}>
+  <ListBoxItem id="ar">Argentina</ListBoxItem>
+  <ListBoxItem id="br">Brazil</ListBoxItem>
+</Select>
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+| Use it for                         | Use something else when                                                 |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| 5 or more options, one choice      | 2–5 options that should all be visible: use **Radio**                   |
+| Saving space in forms and toolbars | Several choices: use **Checkbox** or a multiple-selection **Tag Group** |
+|                                    | Triggering actions: use **Dropdown**                                    |
+
+## Variants and states
+
+<Canvas of={Stories.WithValue} />
+<Canvas of={Stories.Secondary} />
+<Canvas of={Stories.WithStartIcon} />
+<Canvas of={Stories.Required} />
+<Canvas of={Stories.Invalid} />
+<Canvas of={Stories.Disabled} />
+
+## Open list and List Box Item
+
+The list is at least as wide as the trigger and flips above it when there is no room below. A check marks the
+selected option. Options can have a `description`, an `icon`, `variant="danger"` or `isDisabled`.
+
+<Canvas of={Stories.Open} />
+<Canvas of={Stories.ItemOptions} />
+
+## Keyboard
+
+| Key                               | Action                                                   |
+| --------------------------------- | -------------------------------------------------------- |
+| Enter, Space, ↓, ↑ on the trigger | Opens on the selected option (or the first)              |
+| ↑ ↓ / Home End                    | Move between options                                     |
+| Letters                           | Jump to the next option starting with them               |
+| Enter / Space                     | Select; the list closes and focus returns to the trigger |
+| Esc                               | Closes without changing the value                        |
+| Tab                               | Closes and moves on                                      |
+
+## Forms
+
+Pass `name` to submit the selected key with a form (a hidden input holds the value).
+
+## Accessibility
+
+The trigger is a button with `aria-haspopup="listbox"`, named by the label and the current value, and described by
+the description or error. The list is `role="listbox"` with `role="option"` items and `aria-selected`.
+
+## Tokens
+
+`field-background` `field-hover` `field-foreground` `field-placeholder` `fill` `danger` `shadow-field`
+`field-radius` `overlay` `overlay-foreground` `default` `shadow-overlay` `radius-3xl` `radius-2xl` `focus-ring`.
