@@ -1,0 +1,56 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Tabs.stories';
+
+<Meta of={Stories} />
+
+# Tabs
+
+Switches between views in the same context. Built from **Tabs**, **TabList**, **Tab** and **TabPanel**.
+
+```tsx
+<Tabs defaultSelectedKey="overview">
+  <TabList aria-label="Report sections">
+    <Tab id="overview">Overview</Tab>
+    <Tab id="analytics">Analytics</Tab>
+  </TabList>
+  <TabPanel id="overview">…</TabPanel>
+  <TabPanel id="analytics">…</TabPanel>
+</Tabs>
+```
+
+<Canvas of={Stories.Primary} />
+<Controls of={Stories.Primary} />
+
+## When to use
+
+| Do                                             | Don't                                                        |
+| ---------------------------------------------- | ------------------------------------------------------------ |
+| Switch between related views of the same thing | Use tabs to navigate between pages: use links or the Sidebar |
+| Keep labels short (one or two words)           | Use tabs for sequential steps                                |
+
+## Variants
+
+`primary`: a segmented pill. `secondary`: an underline, for content areas.
+
+<Canvas of={Stories.Secondary} />
+<Canvas of={Stories.DisabledTab} />
+<Canvas of={Stories.DefaultSelected} />
+
+## Keyboard
+
+| Key        | Action                                                                        |
+| ---------- | ----------------------------------------------------------------------------- |
+| Tab        | Moves into the tab list (to the selected tab), then into the panel            |
+| ← →        | Move to and select the previous / next tab (wraps; disabled tabs are skipped) |
+| Home / End | First / last tab                                                              |
+
+## Accessibility
+
+`role="tablist"` (name it with `aria-label`), `role="tab"` with `aria-selected` and `aria-controls`, and
+`role="tabpanel"` labelled by its tab. Only the selected panel is rendered. Vertical tabs are not designed in
+Figma yet.
+
+## Tokens
+
+`fill` `segment` `segment-foreground` `muted` `foreground` `accent` `border` `shadow-surface` `radius-3xl`
+`spacing-1` `spacing-4` `spacing-8` `text-sm` `focus-ring` `disabled-opacity`.

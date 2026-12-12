@@ -1,0 +1,72 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Modal.stories';
+
+<Meta of={Stories} />
+
+# Modal
+
+A focused dialog that blocks the page until it is dismissed: confirmations, short forms, important decisions.
+
+```tsx
+<Modal
+  trigger={<Button variant="tertiary">Delete project</Button>}
+  role="alertdialog"
+  heading="Delete project?"
+  footer={(close) => (
+    <>
+      <Button variant="tertiary" onClick={close}>
+        Cancel
+      </Button>
+      <Button variant="danger" onClick={remove}>
+        Delete
+      </Button>
+    </>
+  )}
+>
+  This permanently removes the project and its 24 files. You can't undo this.
+</Modal>
+```
+
+Without a `trigger`, control it with `isOpen` and `onOpenChange`.
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+| Use it for                                      | Use something else when                                       |
+| ----------------------------------------------- | ------------------------------------------------------------- |
+| Decisions that need an answer before continuing | The content is small and tied to one control: use **Popover** |
+| Short, focused forms                            | Feedback that needs no answer: use **Toast**                  |
+|                                                 | Long content or multi-step work: use a page                   |
+
+Name the actions after what they do ("Delete", not "OK"). Keep the safe action first.
+
+## Sizes
+
+`xs` 320 · `sm` 384 · `md` 448 (default) · `lg` 512 px wide. On small screens the modal fills the width with a 16px margin.
+
+<Canvas of={Stories.ExtraSmall} />
+<Canvas of={Stories.Large} />
+<Canvas of={Stories.WithoutCloseButtonOrFooter} />
+
+## Keyboard and focus
+
+| Key             | Action                                         |
+| --------------- | ---------------------------------------------- |
+| (opening)       | Focus moves to the first control in the dialog |
+| Tab / Shift+Tab | Move between controls; focus stays inside      |
+| Esc             | Closes; focus returns to where it was          |
+
+A press on the backdrop closes it too, unless `isDismissable={false}`. While open, the page behind is inert (not
+focusable or clickable) and does not scroll. Esc inside a Select or Dropdown opened from the modal closes only that menu.
+
+## Accessibility
+
+`role="dialog"` (or `alertdialog` for interrupting confirmations) with `aria-modal`, named by the heading and
+described by the body. The close button is named "Close".
+
+## Tokens
+
+`backdrop` `overlay` `overlay-foreground` `muted` `shadow-overlay` `radius-3xl` `radius-full` `spacing-6`
+`spacing-2` `spacing-5` `text-base` `text-sm` `focus-ring`.

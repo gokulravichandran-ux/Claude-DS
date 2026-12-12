@@ -1,0 +1,55 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Toast.stories';
+
+<Meta of={Stories} />
+
+# Toast
+
+Brief feedback that appears in a corner and disappears on its own.
+
+```tsx
+// Once, near the root of the app:
+<ToastProvider placement="bottom-end" />;
+
+// Anywhere:
+toast({ title: 'Changes saved', status: 'success', action: { label: 'Undo', onAction: undo } });
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+| Do                                                  | Don't                                                                          |
+| --------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Confirm that something happened ("Report exported") | Put information people must act on only in a toast; use **Alert** or **Modal** |
+| Offer one quick action, such as Undo                | Show several toasts for one event                                              |
+
+## Status
+
+<Canvas of={Stories.Statuses} />
+<Canvas of={Stories.TitleOnly} />
+<Canvas of={Stories.WithClose} />
+
+## toast() and ToastProvider
+
+`toast(options)` returns an id; `toast.dismiss(id)` and `toast.clear()` remove toasts. Options: `title`,
+`description`, `status`, `action` (`{ label, onAction }`; choosing it also closes the toast), `icon`,
+`showIndicator`, `timeout` (ms, default 4000; `0` keeps the toast until closed).
+
+`ToastProvider` `placement`: `top-start`, `top`, `top-end`, `bottom-start`, `bottom`, `bottom-end` (default).
+Newest toasts sit closest to the edge.
+
+<Canvas of={Stories.Provider} />
+
+## Accessibility
+
+- Toasts render in a "Notifications" region with a polite live region, so screen readers announce them; `danger`
+  toasts use `role="alert"`.
+- The timer pauses while the pointer is over a toast or focus is inside it (WCAG 2.2.1).
+- The close button appears on hover and keyboard focus, and is named "Close notification".
+
+## Tokens
+
+`surface` `overlay` `overlay-foreground` `muted` `border` `accent-soft-foreground` `success-soft-foreground`
+`warning-soft-foreground` `danger-soft-foreground` `shadow-overlay` `radius-3xl` `focus-ring`.
