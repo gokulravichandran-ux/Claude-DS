@@ -1,0 +1,47 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Radio.stories';
+
+<Meta of={Stories} />
+
+# Radio and Radio Group
+
+Lets people choose exactly one option from a short list.
+
+```tsx
+<RadioGroup label="Plan" defaultValue="free" onChange={setPlan}>
+  <Radio value="free" description="Up to 3 projects.">
+    Free plan
+  </Radio>
+  <Radio value="pro">Pro plan</Radio>
+</RadioGroup>
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+Two to five options that should all be visible. For many options use **Select**; for several choices use **Checkbox**.
+
+<Canvas of={Stories.Horizontal} />
+<Canvas of={Stories.Secondary} />
+<Canvas of={Stories.Required} />
+<Canvas of={Stories.Invalid} />
+<Canvas of={Stories.Disabled} />
+
+## Keyboard
+
+| Key     | Action                                                |
+| ------- | ----------------------------------------------------- |
+| Tab     | Moves into the group (to the selected option) and out |
+| ↑ ↓ ← → | Moves the selection between options                   |
+
+## Accessibility
+
+`role="radiogroup"` labelled by the group label, with native radio inputs sharing a `name`. Errors and descriptions
+are linked to the group.
+
+## Tokens
+
+`field-background` `default` `accent` `accent-hover` `accent-foreground` `danger` `muted` `radius-full` `shadow-field`
+`focus-ring`.

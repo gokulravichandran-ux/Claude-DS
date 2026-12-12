@@ -1,0 +1,56 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Tag.stories';
+
+<Meta of={Stories} />
+
+# Tag and Tag Group
+
+Small selectable or removable keywords, used to filter content or show chosen categories.
+
+```tsx
+<TagGroup
+  aria-label="Platforms"
+  selectionMode="single"
+  defaultSelectedKeys={['all']}
+  size="lg"
+  variant="surface"
+>
+  <Tag id="all">All platforms</Tag>
+  <Tag id="bluesky" icon={<LogoBlueskyIcon />}>
+    Bluesky
+  </Tag>
+</TagGroup>
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+| Use it to                                      | Use something else when                     |
+| ---------------------------------------------- | ------------------------------------------- |
+| Filter a view by category (single or multiple) | The label is read-only status: use **Chip** |
+| Show chosen values people can remove           | Switching between views: use **Tabs**       |
+
+## Variants, sizes and states
+
+`default` on surfaces, `surface` on the page background. Selected tags use accent-soft.
+
+<Canvas of={Stories.Variants} />
+
+## Filters, multiple selection and removing
+
+<Canvas of={Stories.PlatformFilter} />
+<Canvas of={Stories.MultipleSelection} />
+<Canvas of={Stories.Removable} />
+
+## Accessibility
+
+- Selectable tags are toggle buttons (`aria-pressed`) inside a labelled group; Space or Enter toggles them.
+- Remove buttons are named "Remove &lt;tag&gt;".
+- Platform marks always appear with the platform's name.
+
+## Tokens
+
+`default` `default-hover` `surface` `surface-hover` `accent-soft` `accent-soft-hover` `accent-soft-foreground`
+`radius-xl` `radius-2xl` `text-xs` `text-sm` `focus-ring`.

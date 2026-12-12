@@ -1,0 +1,44 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Checkbox.stories';
+
+<Meta of={Stories} />
+
+# Checkbox
+
+Lets people turn one option on or off, or pick several options from a list.
+
+```tsx
+<Checkbox defaultChecked description="You agree to our Terms.">
+  Accept terms and conditions
+</Checkbox>
+```
+
+<Canvas of={Stories.Unchecked} />
+<Controls of={Stories.Unchecked} />
+
+## When to use
+
+| Use it to                                             | Use something else when                        |
+| ----------------------------------------------------- | ---------------------------------------------- |
+| Agree to something or pick several options            | The change applies immediately: use **Switch** |
+| Show a parent that is partly selected (indeterminate) | Only one option can be chosen: use **Radio**   |
+
+## Selection and states
+
+<Canvas of={Stories.Checked} />
+<Canvas of={Stories.Indeterminate} />
+<Canvas of={Stories.WithDescription} />
+<Canvas of={Stories.Secondary} />
+<Canvas of={Stories.Invalid} />
+<Canvas of={Stories.Disabled} />
+
+## Accessibility
+
+- A native `<input type="checkbox">` inside a `<label>`: clicking the label toggles it; Space toggles it by keyboard.
+- `isIndeterminate` sets the native indeterminate state (announced as "mixed").
+- The description is linked with `aria-describedby`; invalid sets `aria-invalid`.
+
+## Tokens
+
+`field-background` `field-hover` `default` `accent` `accent-hover` `accent-foreground` `danger` `muted` `radius-md`
+`shadow-field` `focus-ring`.

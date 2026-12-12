@@ -1,0 +1,42 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Switch.stories';
+
+<Meta of={Stories} />
+
+# Switch
+
+Turns a setting on or off immediately, like a light switch.
+
+```tsx
+<Switch defaultChecked onChange={(e) => setEnabled(e.target.checked)}>
+  Enable notifications
+</Switch>
+```
+
+<Canvas of={Stories.Off} />
+<Controls of={Stories.Off} />
+
+## When to use
+
+Use it when the change takes effect right away. If the choice is saved with a form submit, use **Checkbox**.
+
+## Sizes
+
+`sm` 32×16 · `md` 40×20 · `lg` 48×24.
+
+<Canvas of={Stories.Sizes} />
+<Canvas of={Stories.WithDescription} />
+<Canvas of={Stories.Disabled} />
+
+## Accessibility
+
+- A native checkbox with `role="switch"`, announced as "on/off"; Space toggles it.
+- The label says what the setting is, never "On/Off". Without a visible label, pass `aria-label`.
+
+## Notes
+
+The thumb uses the `white` primitive, as in Figma (a documented spec deviation).
+
+## Tokens
+
+`default` `default-hover` `accent` `accent-hover` `accent-foreground` `white` `shadow-field` `focus-ring`.
