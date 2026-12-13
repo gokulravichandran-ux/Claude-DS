@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './DonutChart.stories';
+
+<Meta of={Stories} />
+
+# Donut Chart
+
+Share of a total across up to five categories, with the total in the centre.
+
+```tsx
+<DonutChart
+  aria-label="Engagement by type"
+  centerLabel="Total engagements"
+  data={[
+    { label: 'Likes', value: 24820, color: 1 },
+    { label: 'Comments', value: 4380, color: 3 },
+  ]}
+/>
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+| Do                                  | Don't                                                   |
+| ----------------------------------- | ------------------------------------------------------- |
+| Show parts of one whole, up to five | Compare values over time: use **Bar Chart**             |
+| Pair it with a **Chart Legend**     | Use more than five segments; fold the rest into "Other" |
+
+## Variants
+
+<Canvas of={Stories.WithoutLabels} />
+<Canvas of={Stories.TwoCategories} />
+
+## Interaction
+
+Hovering a segment shows its label and value in the centre and fades the others.
+
+## Accessibility
+
+The chart is an image whose name lists every category with its value and share
+("Engagement by type: Likes 24,820 (68%), …"). Keep `showLabels` on and add a Chart Legend, so shares are never
+told by colour alone.
+
+**Known issue:** `chart-2` (green) and `chart-3` (amber) are hard to tell apart for people with red-green colour
+blindness, and `chart-5` is grey. The percentage labels and the legend make up for this; the colours are to be
+fixed in Figma (the next token sync).
+
+## Tokens
+
+`chart-1` … `chart-5` `foreground` `muted` `text-xs` `text-2xl`.

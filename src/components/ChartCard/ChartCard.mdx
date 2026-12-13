@@ -1,0 +1,50 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './ChartCard.stories';
+
+<Meta of={Stories} />
+
+# Chart Card
+
+A card that frames one chart: title, description, an optional period control and an optional summary.
+
+```tsx
+<ChartCard
+  title="Impressions over time"
+  description="Monthly impressions across all 7 accounts"
+  action={
+    <Select aria-label="Period" variant="secondary" defaultSelectedKey="12m">
+      …
+    </Select>
+  }
+  summary={{
+    label: 'Avg. per month',
+    value: '477K',
+    context: '/ 734K this month',
+    delta: (
+      <Chip color="success" variant="soft">
+        +16.9%
+      </Chip>
+    ),
+  }}
+>
+  <BarChart aria-label="Monthly impressions" data={data} />
+</ChartCard>
+```
+
+<Canvas of={Stories.Bar} />
+
+## Donut
+
+Figma `type=donut`: a Donut Chart centred above a Chart Legend.
+
+<Canvas of={Stories.Donut} />
+
+## Accessibility
+
+A `section` named by its title. A Select without a visible label gets `aria-label`, and its name still includes the
+shown value ("Period Last 12 months").
+
+## Tokens
+
+`surface` `foreground` `muted` `shadow-surface` `radius-3xl` `spacing-6` `spacing-5` `text-lg` `text-3xl`
+`text-base` `text-sm`.

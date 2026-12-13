@@ -225,6 +225,12 @@ export function Select({
       errorId={ids.error}
       className={className}
     >
+      {!label && ariaLabel ? (
+        // Hidden label for a Select without a visible one; outside the button so it is not read as its text.
+        <span id={ids.label} className="sr-only">
+          {ariaLabel}
+        </span>
+      ) : null}
       <button
         ref={triggerRef}
         id={`${id}-trigger`}
@@ -233,8 +239,8 @@ export function Select({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? ids.list : undefined}
-        aria-label={ariaLabel}
-        aria-labelledby={ariaLabel ? undefined : cn(label ? ids.label : undefined, ids.value)}
+        // The name always includes the visible value (WCAG 2.5.3): "Country Argentina" or "Period Last 12 months".
+        aria-labelledby={cn(label || ariaLabel ? ids.label : undefined, ids.value)}
         aria-describedby={describedBy}
         aria-invalid={isInvalid || undefined}
         onClick={() => (open ? close(false) : openWith('selected'))}
