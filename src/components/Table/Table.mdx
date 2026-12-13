@@ -1,0 +1,71 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Table.stories';
+
+<Meta of={Stories} />
+
+# Table
+
+Displays rows of structured data, with optional row selection and sortable columns. Built from **Table**,
+**TableHeader**, **TableColumn** (Figma "Table Column Header"), **TableBody**, **TableRow** and **TableCell**
+(Figma "Table Cell").
+
+```tsx
+<Table aria-label="Team members" selectionMode="multiple" sortDescriptor={sort} onSortChange={setSort} footer={…}>
+  <TableHeader>
+    <TableColumn id="name" width="220px" allowsSorting>Name</TableColumn>
+    <TableColumn id="email">Email</TableColumn>
+    <TableColumn id="actions" width="64px" aria-label="Actions" showDivider={false} />
+  </TableHeader>
+  <TableBody emptyState={<EmptyState title="No members" />}>
+    {rows.map((p) => (
+      <TableRow key={p.id} id={p.id} textValue={p.name}>
+        <TableCell><Avatar name={p.name} variant="soft" color="accent" size="sm" />{p.name}</TableCell>
+        <TableCell type="muted">{p.email}</TableCell>
+        <TableCell type="actions"><IconButton aria-label={`Actions for ${p.name}`} variant="ghost" size="sm" icon={<EllipsisVerticalIcon />} /></TableCell>
+      </TableRow>
+    ))}
+  </TableBody>
+</Table>
+```
+
+<Canvas of={Stories.Primary} />
+
+## When to use
+
+| Do                                         | Don't                                                                |
+| ------------------------------------------ | -------------------------------------------------------------------- |
+| Compare records across the same attributes | Use a table for layout                                               |
+| Keep the first column the row's name       | Put more than one primary action per row; group extras in a Dropdown |
+
+## Variants
+
+`primary`: header on a tinted frame, body in a rounded card. `secondary`: no frame, header cells on
+surface-secondary, rows with separators.
+
+<Canvas of={Stories.Secondary} />
+<Canvas of={Stories.Empty} />
+
+## Cells
+
+Figma `type` maps to: `text` (default), `muted`, `actions` (aligned to the end). For `user`, put an Avatar (soft,
+accent, sm) and the name in a cell; for `chip`, a soft sm Chip; `checkbox` cells come from `selectionMode`.
+
+## Selection and sorting
+
+- `selectionMode="multiple"` adds a checkbox column with select-all (indeterminate when some rows are selected).
+  A press anywhere on a row, outside its controls, toggles it. Selected rows use accent-soft.
+- `allowsSorting` makes a column header a button. Pass `sortDescriptor` and sort the data in `onSortChange`;
+  the sorted column turns foreground with a chevron, and `aria-sort` is set.
+- Column widths are CSS grid tracks (`width="220px"`, `"2fr"`, `"minmax(200px, 1fr)"`); the table scrolls
+  sideways when it does not fit.
+
+## Accessibility
+
+Rendered with ARIA table roles (`table`, `row`, `columnheader`, `cell`) on a CSS grid, so the Figma card styling is
+possible while screen readers read a table. Name it with `aria-label`. Row checkboxes are named
+"Select &lt;textValue&gt;". Columns without a visible label need `aria-label` (read by screen readers).
+
+## Tokens
+
+`surface` `surface-secondary` `surface-hover` `accent-soft` `separator` `foreground` `muted` `shadow-surface`
+`table-radius` `radius-2xl` `radius-lg` `spacing-4` `spacing-3` `spacing-2-5` `text-sm` `text-xs`.
