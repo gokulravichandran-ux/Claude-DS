@@ -1,0 +1,43 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Breadcrumbs.stories';
+
+<Meta of={Stories} />
+
+# Breadcrumbs
+
+Shows where the current page sits in the hierarchy, with links back up.
+
+```tsx
+<Breadcrumbs>
+  <BreadcrumbsItem href="/" icon={<HouseIcon />}>
+    Dashboard
+  </BreadcrumbsItem>
+  <BreadcrumbsItem href="/reports">Reports</BreadcrumbsItem>
+  <BreadcrumbsItem>Analytics</BreadcrumbsItem>
+</Breadcrumbs>
+```
+
+<Canvas of={Stories.Default} />
+
+## When to use
+
+| Do                                      | Don't                      |
+| --------------------------------------- | -------------------------- |
+| Use on pages two or more levels deep    | Use as the main navigation |
+| Keep labels the same as the page titles | Link the current page      |
+
+## Behaviour
+
+- The last item is the current page: it uses the link colour, has `aria-current="page"` and is not a link.
+- Separators are 12px chevrons, hidden from screen readers.
+- Hovering a link underlines its label. The optional icon is for the home step.
+
+<Canvas of={Stories.WithoutSection} />
+
+## Accessibility
+
+A `nav` landmark named "Breadcrumbs" (change it with `aria-label`) containing an ordered list.
+
+## Tokens
+
+`muted` `link` `text-sm` `spacing-1` `spacing-1-5` `focus-ring`.
