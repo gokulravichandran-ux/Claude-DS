@@ -1,7 +1,6 @@
 {
   "name": "@gokulravichandran-ux/claude-ds",
   "version": "0.0.0",
-  "private": true,
   "description": "Claude DS: a React design system built from the Claude DS Figma file.",
   "type": "module",
   "license": "UNLICENSED",
@@ -13,7 +12,8 @@
     "registry": "https://npm.pkg.github.com"
   },
   "files": [
-    "dist"
+    "dist",
+    "NOTICE.md"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -33,7 +33,7 @@
   },
   "scripts": {
     "storybook": "storybook dev -p 6006",
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/fix-dts-extensions.mjs",
     "build-storybook": "storybook build -o storybook-static",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
@@ -47,9 +47,10 @@
     "tokens": "node scripts/tokens/generate.ts",
     "tokens:check": "node scripts/tokens/generate.ts --check",
     "tokens:checksum": "node scripts/tokens/checksum.ts",
-    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run tokens:check && npm run icons:check && vitest run && npm run build && npm run build-storybook",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run tokens:check && npm run icons:check && vitest run && npm run build && npm run build-storybook && node tests/package/run.mjs",
     "icons": "node scripts/icons/generate.ts",
-    "icons:check": "node scripts/icons/generate.ts --check"
+    "icons:check": "node scripts/icons/generate.ts --check",
+    "test:package": "npm run build && node tests/package/run.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0",

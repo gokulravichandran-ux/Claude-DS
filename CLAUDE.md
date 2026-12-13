@@ -36,6 +36,7 @@ npm run format:check && npm run lint && npm run typecheck
 npx vitest run --project unit        # scripts and pure logic
 npx vitest run --project storybook   # every story: render, play() test, axe accessibility (errors fail)
 npm run build && npm run build-storybook
+node tests/package/run.mjs           # packs the package, installs it in a fresh app, type-checks and renders
 npm run test:visual                  # screenshot comparison, Light and Dark (baselines made on CI)
 ```
 
@@ -74,4 +75,7 @@ Locally, set `CHROME_PATH=/usr/bin/google-chrome` if Playwright's own Chromium i
 
 - One branch and one pull request per step or change. The owner reviews and merges every PR.
 - Visual baseline screenshots are created by CI only (Linux) and committed back to the PR branch.
-- The package stays `"private": true` until the first release step.
+- Releases: every merge to `main` with pending changesets makes the release workflow open (or update) the
+  "Release: version packages" PR. Merging that PR publishes the new version to GitHub Packages and creates a
+  GitHub release. Never publish by hand.
+- Files only used by stories (sample data) are named `*.fixtures.ts` so they stay out of the package.

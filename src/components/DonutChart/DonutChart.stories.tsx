@@ -1,6 +1,6 @@
 import { expect, userEvent } from 'storybook/test';
 import preview from '../../../.storybook/preview';
-import { engagement } from '../ChartLegend/data';
+import { engagement } from '../ChartLegend/data.fixtures';
 import { DonutChart } from './DonutChart';
 
 const meta = preview.meta({

@@ -1,6 +1,6 @@
 import { expect, fn, userEvent, within } from 'storybook/test';
 import preview from '../../../.storybook/preview';
-import { impressions, thousands } from '../ChartLegend/data';
+import { impressions, thousands } from '../ChartLegend/data.fixtures';
 import { BarChart, ChartBar } from './BarChart';
 
 const meta = preview.meta({

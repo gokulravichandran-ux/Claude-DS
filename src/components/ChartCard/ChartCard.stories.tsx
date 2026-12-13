@@ -2,7 +2,7 @@ import { expect } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { BarChart } from '../BarChart/BarChart';
 import { ChartLegend, ChartLegendItem } from '../ChartLegend/ChartLegend';
-import { engagement, impressions, thousands } from '../ChartLegend/data';
+import { engagement, impressions, thousands } from '../ChartLegend/data.fixtures';
 import { Chip } from '../Chip/Chip';
 import { DonutChart } from '../DonutChart/DonutChart';
 import { ListBoxItem, Select } from '../Select/Select';
