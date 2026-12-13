@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './BarChart.stories';
+
+<Meta of={Stories} />
+
+# Bar Chart
+
+A vertical bar chart for one value over time, built from **Chart Bar**. Bars are neutral; the active bar (the latest
+or selected value) uses `chart-1` and shows its value above it.
+
+```tsx
+<BarChart
+  aria-label="Monthly impressions"
+  data={[
+    { label: 'Sep', value: 510000 },
+    { label: 'Oct', value: 734000 },
+  ]}
+  formatValue={(v) => `${Math.round(v / 1000)}K`}
+  describe={(d, f) => `${d.label} 2026 · ${f} impressions`}
+/>
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+| Do                                                    | Don't                                                   |
+| ----------------------------------------------------- | ------------------------------------------------------- |
+| Show one measure over time (12 months, 7 days)        | Plot two measures with different scales; use two charts |
+| Highlight the value that matters (latest or selected) | Colour every bar differently                            |
+
+## Variants
+
+<Canvas of={Stories.WithoutGrid} />
+<Canvas of={Stories.EarlierMonthActive} />
+<Canvas of={Stories.Bars} />
+
+## Interaction
+
+- Hovering anywhere in a bar's column shows that bar's value; leaving returns to the active bar.
+- Keyboard: Tab reaches the active bar; ← → Home End move between bars and show their values; Enter or Space
+  calls `onActiveChange`.
+
+## Accessibility
+
+The bars are a list named by `aria-label`; each bar is named "Oct: 734K" and described by the value label while it
+shows. Bars are not identified by colour: the highlight is also the label above it and the darker axis label.
+
+## Tokens
+
+`default` `default-hover` `chart-1` `separator` `muted` `foreground` `overlay` `overlay-foreground`
+`shadow-overlay` `radius-lg` `radius-xl` `spacing-4` `spacing-3` `spacing-16` `text-sm` `text-xs`.

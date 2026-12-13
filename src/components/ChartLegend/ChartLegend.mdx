@@ -1,0 +1,37 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './ChartLegend.stories';
+
+<Meta of={Stories} />
+
+# Chart Legend
+
+Names each chart series with its colour dot and value. Built from **Chart Legend Item**.
+
+```tsx
+<ChartLegend aria-label="Engagement by type">
+  <ChartLegendItem color={1} value="24,820">
+    Likes
+  </ChartLegendItem>
+  <ChartLegendItem color={3} value="4,380">
+    Comments
+  </ChartLegendItem>
+</ChartLegend>
+```
+
+<Canvas of={Stories.Default} />
+
+## Colours
+
+`color` 1…5 uses the tokens `chart-1` … `chart-5`. Use the same colour for a category everywhere, and never reuse
+status meanings for series.
+
+<Canvas of={Stories.Colors} />
+
+## Accessibility
+
+A list; each item reads as its label and value. The dot is decorative: names and values carry the meaning.
+
+## Tokens
+
+`surface-secondary` `chart-1` … `chart-5` `foreground` `muted` `radius-2xl` `spacing-4` `spacing-6` `spacing-3`
+`text-sm`.
