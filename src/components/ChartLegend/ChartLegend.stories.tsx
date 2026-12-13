@@ -1,7 +1,7 @@
 import { expect } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { ChartLegend, ChartLegendItem } from './ChartLegend';
-import { engagement } from './data';
+import { engagement } from './data.fixtures';
 
 const meta = preview.meta({
   title: 'Components/Charts/Chart Legend',
