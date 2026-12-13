@@ -1,0 +1,67 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Sidebar.stories';
+
+<Meta of={Stories} />
+
+# Sidebar
+
+App navigation: logo, workspace switcher, grouped links and a group pinned to the bottom. A Claude DS pattern
+(HeroUI has no sidebar) built from **Sidebar**, **NavItem**, **NavSection** with **NavSectionLabel**, and
+**WorkspaceSwitcher**.
+
+```tsx
+<Sidebar
+  header={<>…logo, app name, collapse IconButton…</>}
+  workspace={
+    <Dropdown trigger={<WorkspaceSwitcher title="Default" subtitle="1 workspace" />} onAction={switchTo}>
+      …
+    </Dropdown>
+  }
+  footer={<NavSection label="Support">…</NavSection>}
+>
+  <NavItem href="/" icon={<HouseIcon />}>
+    Dashboard
+  </NavItem>
+  <NavItem href="/analytics" icon={<ChartColumnIcon />} isActive>
+    Analytics
+  </NavItem>
+  <NavSection label="Workspace">
+    <NavItem href="/org" icon={<PersonsIcon />}>
+      Organization
+    </NavItem>
+  </NavSection>
+</Sidebar>
+```
+
+<Canvas of={Stories.Default} />
+
+## When to use
+
+| Do                                 | Don't                                          |
+| ---------------------------------- | ---------------------------------------------- |
+| Use for an app's main destinations | Put actions (Save, Delete) in the sidebar      |
+| Mark exactly one item `isActive`   | Nest more than one level; use sections instead |
+
+## Nav Item
+
+Props from Figma: `icon` (16px), `isActive` (accent-soft, `aria-current="page"`), `badge` (a soft accent Chip; give
+`badgeLabel` such as "3 unread" for screen readers), `isDisabled`. It renders a link; with a client-side router,
+handle `onClick` or wrap your router's link.
+
+<Canvas of={Stories.NavItems} />
+
+## Workspace Switcher
+
+A button showing the current workspace: use it as a Dropdown `trigger`.
+
+<Canvas of={Stories.WorkspaceSwitcherOnly} />
+
+## Accessibility
+
+The links sit in a `nav` landmark (named "Main"; change with `aria-label`). Each NavSection is a group named by its
+label. Disabled items are not links. Not built yet: the collapse behaviour (the header button is up to the app).
+
+## Tokens
+
+`background` `separator` `surface` `surface-hover` `default` `accent-soft` `accent-soft-foreground` `foreground`
+`muted` `shadow-surface` `radius-xl` `radius-2xl` `spacing-3` `spacing-2-5` `text-sm` `text-xs` `focus-ring`.
