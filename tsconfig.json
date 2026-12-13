@@ -18,5 +18,7 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["src", ".storybook", "scripts", "tests", "*.ts", "vitest.shims.d.ts"]
+  "include": ["src", ".storybook", "scripts", "tests", "*.ts", "vitest.shims.d.ts"],
+  // The package smoke test app imports the built package; tests/package/run.mjs type-checks it after a build.
+  "exclude": ["tests/package"]
 }
