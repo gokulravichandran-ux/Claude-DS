@@ -1,6 +1,7 @@
 import { type ReactElement, type ReactNode, cloneElement, useEffect, useId, useRef, useState } from 'react';
 import { CloseIcon } from '../../icons';
 import { cn } from '../../utils/cn';
+import { IconButton } from '../Button/Button';
 import { Portal, containTab, focusables, useTriggerRef } from '../../utils/overlay';
 
 type TriggerProps = {
@@ -10,7 +11,7 @@ type TriggerProps = {
   'aria-expanded'?: boolean;
 };
 
-export type ModalSize = 'xs' | 'sm' | 'md' | 'lg';
+export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'full';
 
 export interface ModalProps {
   /** Optional button that opens the modal. Must accept a `ref`. Without it, control the modal with `isOpen`. */
@@ -21,8 +22,19 @@ export interface ModalProps {
   children?: ReactNode;
   /** Figma footer (shown when `showFooter`). Pass a function to get `close`. */
   footer?: ReactNode | ((close: () => void) => ReactNode);
-  /** Figma `size`: xs 320, sm 384, md 448, lg 512 px wide. */
+  /**
+   * Figma `size`: xs 320, sm 384, md 448, lg 512 px wide, or `full`: the whole screen with a
+   * Modal Header bar (close, heading, `status`, `headerActions`) and, with `footer`, a Modal Footer bar.
+   */
   size?: ModalSize;
+  /** Figma `showHeader` (size `full` only). */
+  showHeader?: boolean;
+  /** Figma Modal Header `status` (size `full`): for example a Chip “Draft · saved 2 min ago”. */
+  status?: ReactNode;
+  /** Figma Modal Header `actions` (size `full`): buttons at the right of the header bar. */
+  headerActions?: ReactNode;
+  /** Figma Modal Footer `meta` (size `full`): summary at the left of the footer bar. */
+  footerMeta?: ReactNode;
   /** Figma `showCloseButton`. */
   showCloseButton?: boolean;
   /** A press on the backdrop closes the modal. Esc always closes it. */
@@ -40,7 +52,86 @@ const sizeClass: Record<ModalSize, string> = {
   sm: 'max-w-96',
   md: 'max-w-112',
   lg: 'max-w-128',
+  full: '',
 };
+
+export interface ModalHeaderProps {
+  /** Figma `title`. */
+  children: ReactNode;
+  /** Figma `showStatus`: a Chip after the title. */
+  status?: ReactNode;
+  /** Figma `showActions`: buttons at the end. */
+  actions?: ReactNode;
+  /** Called by the close (✕) button. Without it there is no close button. */
+  onClose?: () => void;
+  /** Label of the close button. */
+  closeLabel?: string;
+  /** Id for the heading, so a dialog can be labelled by it. */
+  headingId?: string;
+  className?: string;
+}
+
+/** Top bar of a full-screen Modal (Figma “Modal Header”): close, title, status and actions. */
+export function ModalHeader({
+  children,
+  status,
+  actions,
+  onClose,
+  closeLabel = 'Close',
+  headingId,
+  className,
+}: ModalHeaderProps) {
+  return (
+    <div
+      data-slot="modal-header"
+      className={cn(
+        'flex shrink-0 items-center gap-3 border-b border-separator bg-surface px-6 py-3',
+        className,
+      )}
+    >
+      {onClose ? (
+        <IconButton
+          variant="ghost"
+          size="sm"
+          aria-label={closeLabel}
+          icon={<CloseIcon />}
+          onClick={onClose}
+        />
+      ) : null}
+      <h2 id={headingId} className="text-lg font-semibold text-surface-foreground">
+        {children}
+      </h2>
+      {status}
+      <span className="flex-1" />
+      {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
+    </div>
+  );
+}
+
+export interface ModalFooterProps {
+  /** Figma `meta` (shown when `showMeta`): summary at the start, for example the scheduled time. */
+  meta?: ReactNode;
+  /** Figma tertiary, secondary and primary actions, in that order. */
+  children?: ReactNode;
+  className?: string;
+}
+
+/** Bottom action bar of a full-screen Modal (Figma “Modal Footer”). Stays visible while the body scrolls. */
+export function ModalFooter({ meta, children, className }: ModalFooterProps) {
+  return (
+    <div
+      data-slot="modal-footer"
+      className={cn(
+        'flex shrink-0 items-center gap-2 border-t border-separator bg-surface px-6 py-4',
+        className,
+      )}
+    >
+      {meta ? <p className="text-sm text-muted">{meta}</p> : null}
+      <span className="flex-1" />
+      {children}
+    </div>
+  );
+}
 
 /**
  * A focused dialog that blocks the page until dismissed. Focus moves into the dialog and stays there; the rest of
@@ -53,6 +144,10 @@ export function Modal({
   children,
   footer,
   size = 'md',
+  showHeader = true,
+  status,
+  headerActions,
+  footerMeta,
   showCloseButton = true,
   isDismissable = true,
   role = 'dialog',
@@ -121,7 +216,10 @@ export function Modal({
         <Portal>
           <div
             ref={backdropRef}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-backdrop p-4"
+            className={cn(
+              'fixed inset-0 z-50 flex items-center justify-center bg-backdrop',
+              size !== 'full' && 'p-4',
+            )}
             onPointerDown={(e) => {
               if (e.target !== e.currentTarget) return;
               // Keep focus in the dialog (so Esc still works) when the backdrop is pressed.
@@ -137,46 +235,79 @@ export function Modal({
               } else containTab(e, dialogRef.current);
             }}
           >
-            <div
-              ref={dialogRef}
-              role={role}
-              aria-modal="true"
-              aria-labelledby={`${id}-heading`}
-              aria-describedby={children ? `${id}-body` : undefined}
-              tabIndex={-1}
-              className={cn(
-                'relative flex max-h-full w-full flex-col overflow-y-auto rounded-3xl bg-overlay p-6 shadow-overlay outline-none',
-                sizeClass[size],
-                className,
-              )}
-            >
-              <h2
-                id={`${id}-heading`}
-                className={cn('text-base font-medium text-overlay-foreground', showCloseButton && 'pe-8')}
+            {size === 'full' ? (
+              <div
+                ref={dialogRef}
+                role={role}
+                aria-modal="true"
+                aria-labelledby={`${id}-heading`}
+                tabIndex={-1}
+                data-size="full"
+                className={cn('flex size-full flex-col bg-background outline-none', className)}
               >
-                {heading}
-              </h2>
-              {children ? (
-                <div id={`${id}-body`} className="pt-2 text-sm text-muted">
-                  {children}
-                </div>
-              ) : null}
-              {footer ? (
-                <div className="flex justify-end gap-2 pt-5">
-                  {typeof footer === 'function' ? footer(close) : footer}
-                </div>
-              ) : null}
-              {showCloseButton ? (
-                <button
-                  type="button"
-                  aria-label="Close"
-                  onClick={close}
-                  className="absolute end-5.5 top-4 flex size-7 items-center justify-center rounded-full text-muted outline-none focus-visible:focus-ring"
+                {showHeader ? (
+                  <ModalHeader
+                    headingId={`${id}-heading`}
+                    status={status}
+                    actions={headerActions}
+                    onClose={showCloseButton ? close : undefined}
+                  >
+                    {heading}
+                  </ModalHeader>
+                ) : (
+                  <h2 id={`${id}-heading`} className="sr-only">
+                    {heading}
+                  </h2>
+                )}
+                <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
+                {footer || footerMeta ? (
+                  <ModalFooter meta={footerMeta}>
+                    {typeof footer === 'function' ? footer(close) : footer}
+                  </ModalFooter>
+                ) : null}
+              </div>
+            ) : (
+              <div
+                ref={dialogRef}
+                role={role}
+                aria-modal="true"
+                aria-labelledby={`${id}-heading`}
+                aria-describedby={children ? `${id}-body` : undefined}
+                tabIndex={-1}
+                className={cn(
+                  'relative flex max-h-full w-full flex-col overflow-y-auto rounded-3xl bg-overlay p-6 shadow-overlay outline-none',
+                  sizeClass[size],
+                  className,
+                )}
+              >
+                <h2
+                  id={`${id}-heading`}
+                  className={cn('text-base font-medium text-overlay-foreground', showCloseButton && 'pe-8')}
                 >
-                  <CloseIcon />
-                </button>
-              ) : null}
-            </div>
+                  {heading}
+                </h2>
+                {children ? (
+                  <div id={`${id}-body`} className="pt-2 text-sm text-muted">
+                    {children}
+                  </div>
+                ) : null}
+                {footer ? (
+                  <div className="flex justify-end gap-2 pt-5">
+                    {typeof footer === 'function' ? footer(close) : footer}
+                  </div>
+                ) : null}
+                {showCloseButton ? (
+                  <button
+                    type="button"
+                    aria-label="Close"
+                    onClick={close}
+                    className="absolute end-5.5 top-4 flex size-7 items-center justify-center rounded-full text-muted outline-none focus-visible:focus-ring"
+                  >
+                    <CloseIcon />
+                  </button>
+                ) : null}
+              </div>
+            )}
           </div>
         </Portal>
       ) : null}

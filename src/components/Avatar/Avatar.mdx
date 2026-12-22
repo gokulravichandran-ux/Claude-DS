@@ -28,11 +28,23 @@ If the image is missing or fails to load, the initials show instead (taken from 
 <Canvas of={Stories.Colors} />
 <Canvas of={Stories.Sizes} />
 
+## Badge
+
+Figma `showBadge` + `badgeIcon` → `badge`. A small icon in a circle at the bottom right, used for the network an account belongs to. Sizes follow the avatar: `sm` 14 · `md` 16 · `lg` 20 (icon 10 · 12 · 14).
+
+```tsx
+<Avatar name="Acme Flow" variant="soft" color="accent" badge="logo-instagram" badgeLabel="Instagram" />
+```
+
+<Canvas of={Stories.Badge} />
+<Canvas of={Stories.BadgeSizes} />
+
 ## Accessibility
 
 - `name` is the accessible name (image `alt`, or `role="img"` label for initials).
 - Use one colour per person consistently; colour carries no meaning.
+- The badge is decorative; say what it means with `badgeLabel`, which is added to the name (“Acme Flow, Instagram”).
 
 ## Tokens
 
-`default` `default-soft` and the `-soft` / `-soft-foreground` colour roles, `radius-full`, `text-xs` `text-sm` `text-base`.
+`default` `default-soft` and the `-soft` / `-soft-foreground` colour roles, `surface` (badge), `radius-full`, `text-xs` `text-sm` `text-base`.
