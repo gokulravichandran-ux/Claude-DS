@@ -61,3 +61,67 @@ export const Sizes = meta.story({
     </div>
   ),
 });
+
+export const Badge = meta.story({
+  args: {
+    name: 'Acme Flow',
+    initials: 'AF',
+    variant: 'soft',
+    color: 'accent',
+    badge: 'logo-instagram',
+    badgeLabel: 'Instagram',
+  },
+  play: async ({ canvas, canvasElement }) => {
+    await expect(canvas.getByRole('img', { name: 'Acme Flow, Instagram' })).toBeInTheDocument();
+    const badge = canvasElement.querySelector('[data-slot="avatar-badge"]');
+    await expect(badge).toHaveAttribute('aria-hidden', 'true');
+    await expect(badge?.querySelector('[data-icon="logo-instagram"]')).not.toBeNull();
+  },
+});
+
+export const BadgeSizes = meta.story({
+  render: () => (
+    <div className="flex items-center gap-4">
+      <Avatar
+        name="Acme Flow"
+        initials="AF"
+        variant="soft"
+        color="accent"
+        size="sm"
+        badge="logo-instagram"
+        badgeLabel="Instagram"
+      />
+      <Avatar
+        name="Acme Flow"
+        initials="AF"
+        variant="soft"
+        color="accent"
+        size="md"
+        badge="logo-linkedin"
+        badgeLabel="LinkedIn"
+      />
+      <Avatar
+        name="Acme Flow"
+        initials="AF"
+        variant="soft"
+        color="accent"
+        size="lg"
+        badge="logo-x"
+        badgeLabel="X"
+      />
+      <Avatar
+        name="Jane Cooper"
+        src="assets/avatar-1.png"
+        size="lg"
+        badge="logo-threads"
+        badgeLabel="Threads"
+      />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('img', { name: 'Jane Cooper, Threads' })).toHaveAttribute(
+      'src',
+      'assets/avatar-1.png',
+    );
+  },
+});

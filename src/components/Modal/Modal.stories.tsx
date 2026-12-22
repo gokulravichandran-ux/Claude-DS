@@ -3,7 +3,8 @@ import preview from '../../../.storybook/preview';
 import { knownContrastIssue } from '../../../.storybook/a11y';
 import { Button } from '../Button/Button';
 import { ListBoxItem, Select } from '../Select/Select';
-import { Modal } from './Modal';
+import { Chip } from '../Chip/Chip';
+import { Modal, ModalFooter, ModalHeader } from './Modal';
 
 const page = () => within(document.body);
 // The modal renders outside the story root; its primary button is solid accent (known contrast issue).
@@ -132,5 +133,119 @@ export const WithSelect = meta.story({
     await expect(page().getByRole('dialog', { name: 'Move report' })).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(page().queryByRole('dialog')).toBeNull());
+  },
+});
+
+const fullFooter = (close: () => void) => (
+  <>
+    <Button variant="tertiary" onClick={close}>
+      Save draft
+    </Button>
+    <Button variant="secondary">Request approval</Button>
+    <Button>Schedule post</Button>
+  </>
+);
+const fullOverlay = { ...overlay, docs: { story: { inline: false, height: '560px' } } };
+
+/** Figma `size=full`: Modal Header (close, title, status), the body, and a Modal Footer with the actions. */
+export const FullScreen = meta.story({
+  tags: ['overlay'],
+  parameters: fullOverlay,
+  args: {
+    defaultOpen: true,
+    size: 'full',
+    role: 'dialog',
+    heading: 'Create post',
+    status: (
+      <Chip color="default" variant="soft" size="sm">
+        Draft · saved 2 min ago
+      </Chip>
+    ),
+    footerMeta: 'Scheduled for Thu, 24 Dec 2026 · 6:30 PM IST',
+    footer: fullFooter,
+    children: (
+      <div className="grid h-full grid-cols-[20rem_1fr_27.5rem] divide-x divide-separator">
+        <section aria-label="Accounts" className="bg-surface p-6 text-sm text-muted">
+          Accounts
+        </section>
+        <section aria-label="Compose" className="bg-surface p-6 text-sm text-muted">
+          Content and schedule
+        </section>
+        <section aria-label="Preview" className="p-6 text-sm text-muted">
+          Preview and checks
+        </section>
+      </div>
+    ),
+  },
+  play: async () => {
+    const dialog = await page().findByRole('dialog', { name: 'Create post' });
+    await expect(dialog).toHaveAttribute('data-size', 'full');
+    await expect(
+      within(dialog).getByText('Scheduled for Thu, 24 Dec 2026 · 6:30 PM IST'),
+    ).toBeInTheDocument();
+    await expect(within(dialog).getByRole('button', { name: 'Schedule post' })).toBeInTheDocument();
+  },
+});
+
+/** Opening moves focus to Close; Tab stays inside; Esc closes and focus returns to the trigger. */
+export const FullScreenKeyboard = meta.story({
+  tags: ['!visual'],
+  parameters: fullOverlay,
+  args: {
+    size: 'full',
+    role: 'dialog',
+    trigger: <Button>Create post</Button>,
+    heading: 'Create post',
+    footer: fullFooter,
+    children: <p className="p-6 text-sm">Body</p>,
+  },
+  play: async ({ canvas, args }) => {
+    const trigger = canvas.getByRole('button', { name: 'Create post' });
+    await userEvent.click(trigger);
+    const dialog = await page().findByRole('dialog', { name: 'Create post' });
+    await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Close' })).toHaveFocus());
+    await userEvent.tab({ shift: true });
+    await expect(within(dialog).getByRole('button', { name: 'Schedule post' })).toHaveFocus();
+    await userEvent.tab();
+    await expect(within(dialog).getByRole('button', { name: 'Close' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(page().queryByRole('dialog')).toBeNull());
+    await expect(args.onOpenChange).toHaveBeenLastCalledWith(false);
+    await expect(trigger).toHaveFocus();
+  },
+});
+
+/** The two bars on their own (Figma “Modal Header” and “Modal Footer”), for screens that build their own layout. */
+export const HeaderAndFooterParts = meta.story({
+  parameters: { a11y: knownContrastIssue.a11y, docs: { story: { inline: true } } },
+  render: () => (
+    <div className="flex w-[60rem] flex-col">
+      <ModalHeader
+        onClose={() => {}}
+        status={
+          <Chip color="default" variant="soft" size="sm">
+            Draft · saved 2 min ago
+          </Chip>
+        }
+        actions={
+          <>
+            <Button variant="tertiary">Save draft</Button>
+            <Button variant="secondary">Preview</Button>
+          </>
+        }
+      >
+        Create post
+      </ModalHeader>
+      <div className="h-24 bg-background" />
+      <ModalFooter meta="Scheduled for Thu, 24 Dec 2026 · 6:30 PM IST">
+        <Button variant="tertiary">Save draft</Button>
+        <Button variant="secondary">Request approval</Button>
+        <Button>Schedule post</Button>
+      </ModalFooter>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('heading', { name: 'Create post' })).toBeInTheDocument();
+    await expect(canvas.getByRole('button', { name: 'Close' })).toBeInTheDocument();
   },
 });

@@ -43,6 +43,34 @@ selected option. Options can have a `description`, an `icon`, `variant="danger"`
 <Canvas of={Stories.Open} />
 <Canvas of={Stories.ItemOptions} />
 
+## Multiple selection
+
+Figma List Box Item `selection=multiple`: each option starts with a checkbox and the list stays open while people pick. Use `selectionMode="multiple"` with `selectedKeys` / `defaultSelectedKeys` and `onSelectedKeysChange`. The trigger lists the choices in order (“Instagram, LinkedIn”). With `name`, each key is submitted as its own form value.
+
+`avatar` (Figma `showAvatar`) and `endChip` (Figma `showEndChip`) add an Avatar before the label and a Chip at the end. Inside an option the avatar is decorative: the label already names the account.
+
+<Canvas of={Stories.MultipleSelection} />
+
+## ListBox
+
+A list of options that is always visible, with no trigger: for example the accounts a post goes to. Same items and selection modes; lay it out with `className` (`grid grid-cols-2 gap-2`).
+
+```tsx
+<ListBox aria-label="Accounts" selectionMode="multiple" defaultSelectedKeys={['instagram']}>
+  <ListBoxItem
+    id="instagram"
+    description="@acmeflow"
+    avatar={<Avatar name="Acme Flow" badge="logo-instagram" />}
+  >
+    Instagram
+  </ListBoxItem>
+</ListBox>
+```
+
+<Canvas of={Stories.AccountsListBox} />
+
+Tab enters the list on the first selected option; arrows, Home/End and typing move; Space or Enter toggles; Shift+Tab leaves.
+
 ## Keyboard
 
 | Key                               | Action                                                   |

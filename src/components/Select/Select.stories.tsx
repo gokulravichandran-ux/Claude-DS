@@ -2,7 +2,9 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { knownContrastIssue } from '../../../.storybook/a11y';
 import { GlobeIcon } from '../../icons';
-import { ListBoxItem, Select } from './Select';
+import { Avatar } from '../Avatar/Avatar';
+import { Chip } from '../Chip/Chip';
+import { ListBox, ListBoxItem, Select } from './Select';
 
 const page = () => within(document.body);
 const overlay = { a11y: { context: 'body' } };
@@ -147,5 +149,133 @@ export const Mouse = meta.story({
     await userEvent.click(await page().findByRole('option', { name: 'Canada' }));
     await expect(canvas.getByRole('button', { name: 'Country Canada' })).toBeInTheDocument();
     await expect(canvasElement.querySelector('input[name=country]')).toHaveValue('canada');
+  },
+});
+
+const networks = [
+  { id: 'instagram', label: 'Instagram', handle: '@acmeflow', badge: 'logo-instagram' },
+  { id: 'linkedin', label: 'LinkedIn', handle: 'Acme Flow · page', badge: 'logo-linkedin' },
+  { id: 'x', label: 'X', handle: '@acmeflow', badge: 'logo-x' },
+  { id: 'tiktok', label: 'TikTok', handle: '@acmeflow', badge: 'logo-tiktok', reconnect: true },
+] as const;
+
+const accountItems = networks.map((n) => (
+  <ListBoxItem
+    key={n.id}
+    id={n.id}
+    textValue={n.label}
+    description={n.handle}
+    avatar={
+      <Avatar
+        name="Acme Flow"
+        initials="AF"
+        variant="soft"
+        color="accent"
+        size="sm"
+        badge={n.badge}
+        badgeLabel={n.label}
+      />
+    }
+    endChip={
+      'reconnect' in n ? (
+        <Chip color="warning" variant="soft" size="sm">
+          Reconnect
+        </Chip>
+      ) : undefined
+    }
+  >
+    {n.label}
+  </ListBoxItem>
+));
+
+/** Figma `selection=multiple`: checkboxes at the start, the list stays open, the trigger lists the choices. */
+export const MultipleSelection = meta.story({
+  tags: ['overlay'],
+  parameters: overlay,
+  args: {
+    label: 'Post to',
+    placeholder: 'Choose accounts',
+    description: undefined,
+    selectionMode: 'multiple',
+    defaultSelectedKeys: ['instagram', 'linkedin'],
+    defaultOpen: true,
+    children: accountItems,
+  },
+  decorators: [(Story) => <div className="min-h-96">{Story()}</div>],
+});
+
+/** Space toggles an option without closing the list; the trigger name updates; Esc closes. */
+export const MultipleKeyboard = meta.story({
+  tags: ['!visual'],
+  parameters: overlay,
+  args: {
+    label: 'Post to',
+    placeholder: 'Choose accounts',
+    description: undefined,
+    selectionMode: 'multiple',
+    onSelectedKeysChange: fn(),
+    children: accountItems,
+  },
+  play: async ({ canvas, args }) => {
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowDown}');
+    const list = await page().findByRole('listbox', { name: 'Post to' });
+    await expect(list).toHaveAttribute('aria-multiselectable', 'true');
+    await waitFor(() => expect(page().getByRole('option', { name: /Instagram/ })).toHaveFocus());
+    await userEvent.keyboard(' ');
+    await userEvent.keyboard('{ArrowDown}');
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onSelectedKeysChange).toHaveBeenLastCalledWith(new Set(['instagram', 'linkedin']));
+    await expect(page().getByRole('option', { name: /LinkedIn/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(page().getByRole('listbox')).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    await expect(canvas.getByRole('button', { name: 'Post to Instagram, LinkedIn' })).toHaveFocus();
+  },
+});
+
+/** Standalone ListBox (always visible), as in the Create post accounts card: two columns, avatars with network badges. */
+export const AccountsListBox = meta.story({
+  render: () => (
+    <ListBox
+      aria-label="Accounts"
+      selectionMode="multiple"
+      defaultSelectedKeys={['instagram', 'linkedin', 'x']}
+      className="grid w-[40rem] grid-cols-2 gap-2"
+    >
+      {accountItems}
+    </ListBox>
+  ),
+  play: async ({ canvas }) => {
+    const list = canvas.getByRole('listbox', { name: 'Accounts' });
+    await expect(list).toHaveAttribute('aria-multiselectable', 'true');
+    await expect(canvas.getByRole('option', { name: /TikTok/ })).toHaveAttribute('aria-selected', 'false');
+    await expect(canvas.getByText('Reconnect')).toBeInTheDocument();
+    await expect(canvas.getByRole('option', { name: /^Instagram/ })).toHaveAttribute('aria-selected', 'true');
+  },
+});
+
+/** Tab enters on the first selected option; arrows move; Space toggles; Shift+Tab leaves the list. */
+export const ListBoxKeyboard = meta.story({
+  tags: ['!visual'],
+  render: () => (
+    <div className="flex flex-col gap-3">
+      <button type="button">Before</button>
+      <ListBox aria-label="Accounts" selectionMode="multiple" defaultSelectedKeys={['linkedin']}>
+        {accountItems}
+      </ListBox>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Before' }));
+    await userEvent.tab();
+    await expect(canvas.getByRole('option', { name: /LinkedIn/ })).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(canvas.getByRole('option', { name: /^X/ })).toHaveFocus();
+    await userEvent.keyboard(' ');
+    await expect(canvas.getByRole('option', { name: /^X/ })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.keyboard('{Home}');
+    await expect(canvas.getByRole('option', { name: /Instagram/ })).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    await expect(canvas.getByRole('button', { name: 'Before' })).toHaveFocus();
   },
 });

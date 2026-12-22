@@ -50,6 +50,40 @@ Name the actions after what they do ("Delete", not "OK"). Keep the safe action f
 <Canvas of={Stories.Large} />
 <Canvas of={Stories.WithoutCloseButtonOrFooter} />
 
+## Full screen
+
+Figma `size=full`: the whole screen for a focused task, such as writing a post. A **Modal Header** bar (close, heading, optional `status`, optional `headerActions`) sits on top, the body fills the rest on the page background and scrolls on its own, and with `footer` (and optional `footerMeta`) a **Modal Footer** bar keeps the actions visible. `showHeader={false}` hides the header bar; the heading stays as a hidden label.
+
+```tsx
+<Modal
+  size="full"
+  heading="Create post"
+  status={
+    <Chip size="sm" variant="soft">
+      Draft · saved 2 min ago
+    </Chip>
+  }
+  footerMeta="Scheduled for Thu, 24 Dec 2026 · 6:30 PM IST"
+  footer={(close) => (
+    <>
+      <Button variant="tertiary" onClick={close}>
+        Save draft
+      </Button>
+      <Button variant="secondary">Request approval</Button>
+      <Button>Schedule post</Button>
+    </>
+  )}
+>
+  {/* the screen's own layout */}
+</Modal>
+```
+
+<Canvas of={Stories.FullScreen} />
+
+`ModalHeader` and `ModalFooter` are also exported on their own, for screens that build the full-screen layout themselves.
+
+<Canvas of={Stories.HeaderAndFooterParts} />
+
 ## Keyboard and focus
 
 | Key             | Action                                         |
@@ -65,6 +99,8 @@ focusable or clickable) and does not scroll. Esc inside a Select or Dropdown ope
 
 `role="dialog"` (or `alertdialog` for interrupting confirmations) with `aria-modal`, named by the heading and
 described by the body. The close button is named "Close".
+
+Full screen: focus starts on Close; Tab and Shift+Tab stay inside; Esc closes. Ask before discarding unsaved work.
 
 ## Tokens
 

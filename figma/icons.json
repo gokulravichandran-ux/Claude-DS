@@ -370,6 +370,41 @@
       "file": "chart-pie.svg"
     },
     {
+      "name": "face-smile",
+      "source": "gravity-ui",
+      "file": "face-smile.svg"
+    },
+    {
+      "name": "hashtag",
+      "source": "gravity-ui",
+      "file": "hashtag.svg"
+    },
+    {
+      "name": "at",
+      "source": "gravity-ui",
+      "file": "at.svg"
+    },
+    {
+      "name": "comment",
+      "source": "gravity-ui",
+      "file": "comment.svg"
+    },
+    {
+      "name": "paper-plane",
+      "source": "gravity-ui",
+      "file": "paper-plane.svg"
+    },
+    {
+      "name": "bookmark",
+      "source": "gravity-ui",
+      "file": "bookmark.svg"
+    },
+    {
+      "name": "thumbs-up",
+      "source": "gravity-ui",
+      "file": "thumbs-up.svg"
+    },
+    {
       "name": "logo-linkedin",
       "source": "gravity-ui",
       "file": "logo-linkedin.svg"
