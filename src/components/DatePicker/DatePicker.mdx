@@ -1,0 +1,77 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './DatePicker.stories';
+
+<Meta of={Stories} />
+
+# Date Picker
+
+A form field for one date. People can type it or pick it from a Calendar in a pop-up. Pair it with a `TimeField` (Figma Date Field with the clock icon) when the time matters too.
+
+```tsx
+<DatePicker
+  label="Publish date"
+  description="Times are in IST (UTC+5:30)."
+  value={date}
+  onChange={setDate}
+  minValue={todayISO()}
+  timeZoneLabel="IST (UTC+5:30)"
+  errorMessage="Pick today or a later date."
+/>
+```
+
+<Canvas of={Stories.WithValue} />
+<Controls of={Stories.WithValue} />
+
+## When to use
+
+- A date in a form: publish date, due date, start date.
+- The date is near and the day of the week helps, so the Calendar is useful.
+- With a `TimeField` for date and time.
+
+Use something else when the date is the main task on the page (show a Calendar), for birth dates and other far-off dates (`DateField` alone), or for a range.
+
+## Parts
+
+| Part         | Figma                   | Notes                                                                                                                |
+| ------------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `DateField`  | Date Field              | Day, month and year spin buttons. Shows “Thu, 24 Dec 2026”. Value `"YYYY-MM-DD"`, or null while empty or incomplete. |
+| `TimeField`  | Date Field `icon=clock` | Hour, minute, AM/PM. Shows “6:30 PM”; value `"18:30"`.                                                               |
+| `DatePicker` | Date Picker             | `DateField` + calendar button + Date Picker Popover (Calendar, “Today”, `timeZoneLabel`).                            |
+
+All three take `label`, `description`, `errorMessage`, `placeholder`, `variant` (primary / secondary), `isRequired`, `isInvalid`, `isDisabled` and `name` (submitted with forms).
+
+## States
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Invalid} />
+<Canvas of={Stories.Disabled} />
+
+Figma `state=open`: the pop-up under the field. Past dates are disabled here with `minValue`.
+
+<Canvas of={Stories.Open} />
+
+## Time
+
+<Canvas of={Stories.Time} />
+
+## Interaction and accessibility
+
+- The field is a group labelled by the label. Each part is a spin button: type digits (or month letters, A/P), or use Up and Down; parts move on when complete; Left and Right move between parts; Backspace clears a part.
+- The calendar button is labelled “Open calendar”. Alt+Down in the field also opens the pop-up.
+- In the pop-up focus moves to the selected day and Calendar keys apply. Picking a day or “Today” closes it and returns focus to the button; Esc closes it.
+- The error message is linked with `aria-describedby`. The time zone is written out in the description or pop-up footer.
+
+## Do's and don'ts
+
+- Do split date and time into two fields when both matter. Don't squeeze them into one typed string.
+- Do show the date with the weekday and month name. Don't use number-only dates: 12/24 and 24/12 mean different things around the world.
+
+## Content
+
+- Label says what the date is for: “Publish date”, not “Date”.
+- Placeholder: “Pick a date”, “Pick a time”.
+- Error: say what to do, “Pick today or a later date.”
+
+## Tokens
+
+`field-background` `field-foreground` `field-placeholder` `field-focus`, `--field-radius`, `--focus-field-ring`, `danger`, `overlay`, `shadow-overlay`, `separator`, `muted`, `accent` (focused part), `text-sm` `text-xs`.
