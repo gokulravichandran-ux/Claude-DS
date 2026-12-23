@@ -1,0 +1,69 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './MediaThumbnail.stories';
+
+<Meta of={Stories} />
+
+# Media Thumbnail
+
+A square preview of one added photo or video. It shows upload progress and problems, and lets people remove or reorder the file. A Claude DS component (HeroUI has none).
+
+```tsx
+<MediaThumbnail
+  type="video"
+  src={file.preview}
+  name={file.name}
+  label={`Video 3 of 4, ${file.name}`}
+  duration={15}
+  progress={file.progress}
+  isInvalid={Boolean(file.error)}
+  errorMessage={file.error}
+  onRemove={() => remove(file.id)}
+  onMove={(dir) => move(file.id, dir)}
+/>
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+- Showing photos and videos added to a post, in a row or grid. The order is the post order.
+- Showing upload progress per file.
+
+Use Avatar for people and Post Preview for how the whole post will look.
+
+## Types and states
+
+| Property       | When                                                                                                                    |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `type="image"` | Photos.                                                                                                                 |
+| `type="video"` | Videos: a duration pill (“0:15”) at the bottom left.                                                                    |
+| default        | Added and ready. A placeholder icon shows until `src` is set.                                                           |
+| hover          | Pointer over or keyboard focus (or `isHovered` for designs): accent outline and the remove button.                      |
+| `progress`     | Uploading: dimmed, with the percent and a progress bar. Remove cancels the upload.                                      |
+| `isInvalid`    | Refused or failed: danger outline and icon. `errorMessage` is read with the thumbnail; explain it next to the grid too. |
+
+<Canvas of={Stories.TypesAndStates} />
+
+## In a media row
+
+Put thumbnails in a list and Dropzone `size="sm"` under it.
+
+<Canvas of={Stories.InAMediaRow} />
+
+## Interaction and accessibility
+
+- Each thumbnail is a labelled group (“Photo 1 of 4, spring-hero.jpg”); put them in a list.
+- Remove is a button: “Remove spring-hero.jpg” (“Cancel upload of …” while uploading). Delete or Backspace on a focused thumbnail also removes it.
+- Reorder with Alt+← and Alt+→ on a focused thumbnail (`onMove`), as well as by dragging if the screen supports it.
+- Progress is a progressbar with its value. Errors are explained in text, not only by colour.
+- Images carry the alt text people wrote for the post (`alt`).
+
+## Content
+
+- Duration: m:ss, “0:15” (`formatDuration` in `utils/files`).
+- Progress: whole percent, “60%”.
+
+## Tokens
+
+`surface-tertiary`, `surface`, `foreground`, `muted`, `default`, `accent`, `danger` `danger-foreground`, `disabled-opacity`, `radius-xl` `radius-full`, `shadow-surface`, `text-xs`.
