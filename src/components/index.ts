@@ -23,6 +23,7 @@ export * from './Link/Link';
 export * from './MediaThumbnail/MediaThumbnail';
 export * from './Modal/Modal';
 export * from './Popover/Popover';
+export * from './PostPreview/PostPreview';
 export * from './Radio/Radio';
 export * from './SearchField/SearchField';
 export * from './Select/Select';
