@@ -1,0 +1,66 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Calendar.stories';
+
+<Meta of={Stories} />
+
+# Calendar
+
+A month grid for choosing one date. It sits inside Date Picker and can also be shown on its own when the date is the main task.
+
+```tsx
+<Calendar value={date} onChange={setDate} minValue={today} />
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+- Pick a date where the day of the week matters: scheduling a post, booking a slot.
+- Show which dates are available and which are not.
+- Inside Date Picker, as its pop-up.
+
+Use something else when the date is far away or well known (a birth date: Date Field), when people need a range, or when only a few fixed options exist (Select or chips).
+
+## Values
+
+Dates are plain `"YYYY-MM-DD"` strings: a day on the wall calendar, with no time zone. `today` defaults to today on this device; set it for fixed screenshots and tests.
+
+## Day states
+
+Figma Calendar Day `state`. Change state, not colours, so Light and Dark stay correct.
+
+| State           | When                                                                                                                   |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `default`       | A day people can pick.                                                                                                 |
+| `hover`         | Pointer over a day that can be picked.                                                                                 |
+| `today`         | Today's date: accent text and a dot. Keeps its dot when another day is selected.                                       |
+| `selected`      | The chosen date. Only one per calendar.                                                                                |
+| `disabled`      | Before `minValue`, after `maxValue`, or `isDateUnavailable`. Dimmed and struck through, so it does not rely on colour. |
+| `outside-month` | Days of the previous or next month that fill the first and last week. Not interactive.                                 |
+
+<Canvas of={Stories.DayStates} />
+
+## Scheduling
+
+Disable past dates when the date must be in the future, and say why next to the calendar (“Posts can't be scheduled in the past.”).
+
+<Canvas of={Stories.Scheduling} />
+
+## Interaction and accessibility
+
+- A grid labelled by the month; the selected day's cell has `aria-selected`, today has `aria-current="date"`.
+- Tab reaches one day (the selected day, or today). Arrows move by day and week, Page Up/Down by month (Shift for a year), Home/End to the start or end of the week. Enter or Space selects.
+- Moving past the month shown changes the month; the month name is announced.
+- Disabled days stay reachable but are announced as unavailable and cannot be picked.
+- Previous and next buttons are labelled “Previous month” and “Next month”. Every day cell is 36px.
+- `weekStartsOn` sets the first day (0 Sunday, as in Figma; 1 Monday). `locale` sets the names.
+
+## Content
+
+- Month heading: full month name and year, “December 2026”.
+- Weekdays: two letters, “Su Mo Tu”.
+
+## Tokens
+
+`foreground`, `muted`, `default` (hover), `accent` and `accent-foreground` (selected), `accent-soft-foreground` (today), `disabled-opacity`, `radius-full`, `spacing-1` `spacing-2`, `text-sm` `text-xs`.
