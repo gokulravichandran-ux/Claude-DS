@@ -1,0 +1,63 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './PostPreview.stories';
+
+<Meta of={Stories} />
+
+# Post Preview
+
+Shows roughly how a post will look on one network before it is published: the order of caption and media, crop, truncation and limits. It is drawn with system tokens, not copied from each network, so keep it approximate and say so near it (“Preview is approximate”). A Claude DS component (HeroUI has none).
+
+```tsx
+<PostPreview
+  platform="x"
+  account={{ name: 'Acme Flow', handle: '@acmeflow' }}
+  caption={post.caption}
+  media={post.media}
+/>
+```
+
+<Canvas of={Stories.Platforms} />
+<Controls of={Stories.Instagram} />
+
+## When to use
+
+- Next to a post composer, one network at a time, with Tabs to switch.
+- Showing where a caption gets cut off and whether it is over a limit.
+- Reviewing a scheduled post before approving it.
+
+Use a table or calendar with Media Thumbnail for many posts.
+
+## Platforms
+
+| Property               | Behaviour                                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `platform="instagram"` | Media first (square crop), carousel dots for more than one image, caption under it cut after about 100 characters. |
+| `platform="linkedin"`  | Caption first, cut after about 175 characters with “… more”; 1.91:1 media; labelled actions.                       |
+| `platform="x"`         | Full caption, 16:9 media with rounded corners. Over the limit (280) shows the warning and a count Chip.            |
+| `showMedia={false}`    | Text-only post.                                                                                                    |
+
+`limit` overrides the default limit (X 280, Instagram 2,200, LinkedIn 3,000). `meta` replaces the text under the name. `truncateCaption(text, max)` is exported for composers that show the same cut.
+
+<Canvas of={Stories.X} />
+<Canvas of={Stories.TextOnly} />
+
+## Interaction and accessibility
+
+- The preview is a static figure named “Instagram preview”. Its action icons are not buttons and are hidden from screen readers.
+- The caption is real text. Where it is cut, the full caption is still read out.
+- The limit warning is text plus a count, in a polite live region so a change is announced.
+- Images carry the alt text people wrote for the post.
+
+## Do's and don'ts
+
+- Do show problems in the preview, with the count and the fix. Don't hide a network's limit until publishing fails.
+- Do keep previews approximate and label them so. Don't copy a network's exact UI, fonts or logo artwork.
+
+## Content
+
+- Use the real account name and handle.
+- Limit warning: “32 characters over X's 280 limit. Shorten it or customise the X version.”
+
+## Tokens
+
+`surface`, `shadow-surface`, `radius-3xl` `radius-xl`, `surface-tertiary`, `foreground`, `muted`, `separator`, `accent` and `default-hover` (carousel dots), `danger` `danger-soft-foreground`, `text-sm` `text-xs`.
