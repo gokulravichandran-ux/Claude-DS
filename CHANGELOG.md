@@ -1,5 +1,17 @@
 # @gokulravichandran-ux/claude-ds
 
+## 0.3.0
+
+### Minor Changes
+
+- 5e6b335: New components from Figma:
+  
+  - `Dropzone`: add files by dragging, browsing or pasting. Sizes `md` and `sm`; default, drag-over and error states; `accept`, `maxSize`, `maxFiles` checks with `onDrop` and `onReject`.
+  - `MediaThumbnail`: one added photo or video. Image and video (duration pill); default, hover, uploading (progress bar) and error states; remove with a button or Delete, reorder with Alt+arrows.
+  
+  New helpers in `utils/files`: `validateFiles`, `matchesAccept`, `formatBytes`, `formatDuration`.
+- da04e62: New component from Figma: `PostPreview`, showing how a post will look on Instagram, LinkedIn or X (order of caption and media, crop, “… more” truncation, and X's over-limit warning). Also exports `truncateCaption`.
+
 ## 0.2.0
 
 ### Minor Changes
