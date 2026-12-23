@@ -1,5 +1,23 @@
 # @gokulravichandran-ux/claude-ds
 
+## 0.2.0
+
+### Minor Changes
+
+- 0933951: Sync the Create Post additions from Figma:
+  
+  - 7 icons: face-smile, hashtag, at, comment, paper-plane, bookmark, thumbs-up.
+  - Avatar `badge` and `badgeLabel` (Figma `showBadge` / `badgeIcon`).
+  - Select `selectionMode="multiple"` with `selectedKeys`, `defaultSelectedKeys` and `onSelectedKeysChange`; ListBoxItem `avatar` and `endChip` (Figma `showAvatar` / `showEndChip`); new always-visible `ListBox`.
+  - Modal `size="full"` with `showHeader`, `status`, `headerActions` and `footerMeta`; new `ModalHeader` and `ModalFooter` parts.
+- 68dd98d: New components from Figma:
+  
+  - `Calendar`: month grid with the Figma day states (default, today, selected, disabled, outside-month), `minValue` / `maxValue` / `isDateUnavailable`, and the full grid keyboard (arrows, Page Up/Down, Home/End, Enter).
+  - `DateField` and `TimeField`: dates and times typed in parts (spin buttons), showing “Thu, 24 Dec 2026” and “6:30 PM”.
+  - `DatePicker`: `DateField` with a Calendar pop-up, a “Today” shortcut and an optional time zone label.
+  
+  Dates are `"YYYY-MM-DD"` strings and times `"HH:mm"`; no date library is needed.
+
 ## 0.1.0
 
 ### Minor Changes
