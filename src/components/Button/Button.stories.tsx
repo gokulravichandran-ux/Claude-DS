@@ -118,9 +118,15 @@ export const IconOnly = meta.story({
     </div>
   ),
   play: async ({ canvas }) => {
-    const edit = canvas.getByRole('button', { name: 'Edit invoice' });
-    await expect(edit).toHaveClass('w-9');
-    await expect(canvas.getByRole('button', { name: 'Edit small' })).toHaveClass('w-8');
-    await expect(canvas.getByRole('button', { name: 'Edit large' })).toHaveClass('w-10');
+    for (const [name, width] of [
+      ['Edit small', 'w-8'],
+      ['Edit invoice', 'w-9'],
+      ['Edit large', 'w-10'],
+    ] as const) {
+      const button = canvas.getByRole('button', { name });
+      await expect(button).toHaveClass(width);
+      // Nothing else may set the width or side padding, or the button stops being square.
+      await expect(button.className).not.toMatch(/\bw-fit\b|\bpx-/);
+    }
   },
 });
