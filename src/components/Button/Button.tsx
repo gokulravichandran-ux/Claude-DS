@@ -39,11 +39,14 @@ const variantClass: Record<ButtonVariant, string> = {
     'bg-danger-soft text-danger-soft-foreground hover:bg-danger-soft-hover active:bg-danger-soft-hover',
 };
 const sizeClass: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-sm active:scale-[0.98]',
-  md: 'h-9 px-4 text-sm active:scale-[0.97]',
-  lg: 'h-10 px-4 text-base active:scale-[0.96]',
+  sm: 'h-8 text-sm active:scale-[0.98]',
+  md: 'h-9 text-sm active:scale-[0.97]',
+  lg: 'h-10 text-base active:scale-[0.96]',
 };
-const iconOnlyClass: Record<ButtonSize, string> = { sm: 'w-8 px-0', md: 'w-9 px-0', lg: 'w-10 px-0' };
+// Width and padding are set in one place each: two utilities for the same property would compete, and the winner
+// depends on their order in the stylesheet, not here.
+const labelClass: Record<ButtonSize, string> = { sm: 'px-3', md: 'px-4', lg: 'px-4' };
+const iconOnlyClass: Record<ButtonSize, string> = { sm: 'w-8', md: 'w-9', lg: 'w-10' };
 
 /** Starts an action or confirms a decision. Buttons do things; links go places. */
 export function Button({
@@ -83,14 +86,14 @@ export function Button({
       data-pending={isPending || undefined}
       onClick={handleClick}
       className={cn(
-        'relative isolate inline-flex w-fit shrink-0 cursor-pointer items-center justify-center gap-2 rounded-3xl font-medium whitespace-nowrap outline-none select-none',
+        'relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-3xl font-medium whitespace-nowrap outline-none select-none',
         'transition-[background-color,box-shadow,transform] duration-100 motion-reduce:transition-none',
         'focus-visible:focus-ring disabled:status-disabled data-pending:pointer-events-none',
         '[&_svg:not([data-slot=spinner]_svg)]:size-4 [&_svg:not([data-slot=spinner]_svg)]:shrink-0',
         variantClass[variant],
         sizeClass[size],
-        isIconOnly && iconOnlyClass[size],
-        fullWidth && 'w-full',
+        !isIconOnly && labelClass[size],
+        fullWidth ? 'w-full' : isIconOnly ? iconOnlyClass[size] : 'w-fit',
         className,
       )}
       {...rest}

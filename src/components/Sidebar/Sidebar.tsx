@@ -41,7 +41,7 @@ export function Sidebar({
       {...rest}
     >
       {header ? <div className="flex items-center gap-2 px-1 pb-3">{header}</div> : null}
-      {workspace ? <div className="pb-3">{workspace}</div> : null}
+      {workspace ? <div className="pb-3.5">{workspace}</div> : null}
       <nav aria-label={ariaLabel} className="flex flex-1 flex-col gap-0.5">
         <div className="flex flex-col gap-0.5">{children}</div>
         {footer ? <div className="mt-auto flex flex-col gap-0.5 pt-3">{footer}</div> : null}
@@ -58,7 +58,7 @@ export interface NavSectionLabelProps extends HTMLAttributes<HTMLHeadingElement>
 /** Heading for a group of Nav Items (Figma "Nav Section Label"). */
 export function NavSectionLabel({ className, children, ...rest }: NavSectionLabelProps) {
   return (
-    <h2 className={cn('px-2.5 pt-3 pb-1 text-xs font-medium text-muted', className)} {...rest}>
+    <h2 className={cn('h-6 px-2.5 pt-3 pb-1 text-xs font-medium text-muted', className)} {...rest}>
       {children}
     </h2>
   );
