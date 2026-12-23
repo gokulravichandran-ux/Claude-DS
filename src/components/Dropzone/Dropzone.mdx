@@ -1,0 +1,74 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Dropzone.stories';
+
+<Meta of={Stories} />
+
+# Dropzone
+
+An area for adding files by dragging them in, browsing or pasting. It states which files are accepted before people try, and explains what went wrong when a file is refused. A Claude DS component (HeroUI has none).
+
+```tsx
+<Dropzone
+  accept={['image/jpeg', 'image/png', 'video/mp4']}
+  maxSize={100 * 1024 * 1024}
+  maxFiles={10}
+  currentCount={media.length}
+  onDrop={addFiles}
+  onReject={(rejected) => setError(rejected[0])}
+  isInvalid={Boolean(error)}
+  errorMessage={error && `“${error.file.name}” is a MOV. Use JPG, PNG or MP4.`}
+/>
+```
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## When to use
+
+- Adding photos or videos to a post.
+- Any upload where people may have files open in another window to drag in.
+- `size="sm"` under a filled media grid, to add more.
+
+Use a Button that opens the file picker for one small file in a long form (an avatar), and a media library for files already uploaded.
+
+## Sizes and states
+
+| Property             | When                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `size="md"`          | Nothing added yet. Centred, with the file rules and a Browse button.                                                           |
+| `size="sm"`          | Files already added. One row: “Add photos or videos”. The whole row is the button.                                             |
+| default              | Waiting for files. Dashed border.                                                                                              |
+| drag-over            | Files are over the area (set automatically, or with `isDragOver` for designs). Solid accent border and fill; the button hides. |
+| `isInvalid`          | A file was refused. `errorTitle` and `errorMessage` name the file and the fix.                                                 |
+| `showButton={false}` | The whole area becomes the button.                                                                                             |
+
+<Canvas of={Stories.DragOver} />
+<Canvas of={Stories.Error} />
+<Canvas of={Stories.Small} />
+
+## Checks
+
+Every file, whether dropped, picked or pasted, is checked in order: type (`accept`, MIME types or extensions), size (`maxSize`), count (`maxFiles` with `currentCount`). Accepted files go to `onDrop`, refused ones to `onReject` as `{ file, reason: 'type' | 'size' | 'count' }`. The helpers `validateFiles`, `matchesAccept` and `formatBytes` are in `utils/files`.
+
+## Interaction and accessibility
+
+- Dragging is never the only way: the Browse button (or, without it, the area itself) is a real button; Enter or Space opens the file picker. A click anywhere in the area also opens it.
+- Pasting files (Ctrl/Cmd+V) while the dropzone has focus adds them.
+- Drag-over is shown with a solid border as well as colour.
+- Errors are announced (`role="alert"`) and name the file.
+- After files are added, move focus to the first new thumbnail.
+
+## Do's and don'ts
+
+- Do state the accepted types, size and count before people try. Don't hide the rules until a file fails.
+- Do name the file and the fix. Don't show error codes or blame people.
+
+## Content
+
+- Title is an action: “Drag photos and videos here”.
+- Description lists types, size and count: “JPG, PNG or MP4, up to 100 MB each. Up to 10 files.”
+- Errors say what happened and what to do; the button becomes “Choose another file”.
+
+## Tokens
+
+`surface-secondary`, `separator-tertiary`, `default`, `foreground`, `muted`, `accent` `accent-soft` `accent-soft-foreground`, `danger` `danger-soft` `danger-soft-foreground`, `radius-2xl` `radius-xl` `radius-full`, `text-sm` `text-xs`.
