@@ -1,6 +1,6 @@
 {
   "name": "@gokulravichandran-ux/claude-ds",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Claude DS: a React design system built from the Claude DS Figma file.",
   "type": "module",
   "license": "UNLICENSED",
